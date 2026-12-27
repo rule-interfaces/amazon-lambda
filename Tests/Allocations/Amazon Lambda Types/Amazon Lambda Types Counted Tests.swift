@@ -32,5 +32,31 @@
                 Benchmark.consume(response)
             }
         }
+
+        @Test
+        func `Mirrors that hide a value`() {
+            let callbackDetails = Amazon.Lambda.CallbackDetails()
+            let chainedInvokeDetails = Amazon.Lambda.ChainedInvokeDetails()
+            let contextDetails = Amazon.Lambda.ContextDetails()
+            let environmentResponse = Amazon.Lambda.EnvironmentResponse()
+            let getDurableExecutionResponse = Amazon.Lambda.GetDurableExecutionResponse(durableExecutionArn: "a", durableExecutionName: "n", functionArn: "f", startTimestamp: 0, status: .running)
+            let operationUpdate = Amazon.Lambda.OperationUpdate(id: "i", type: .step, action: .start)
+            let stepDetails = Amazon.Lambda.StepDetails()
+            Self.record("Amazon.Lambda.CallbackDetails.customMirror", expected: 5) { Benchmark.consume(callbackDetails.customMirror) }
+            Self.record("Amazon.Lambda.ChainedInvokeDetails.customMirror", expected: 5) { Benchmark.consume(chainedInvokeDetails.customMirror) }
+            Self.record("Amazon.Lambda.ContextDetails.customMirror", expected: 5) { Benchmark.consume(contextDetails.customMirror) }
+            Self.record("Amazon.Lambda.EnvironmentResponse.customMirror", expected: 5) { Benchmark.consume(environmentResponse.customMirror) }
+            Self.record("Amazon.Lambda.GetDurableExecutionResponse.customMirror", expected: 7) { Benchmark.consume(getDurableExecutionResponse.customMirror) }
+            Self.record("Amazon.Lambda.OperationUpdate.customMirror", expected: 6) { Benchmark.consume(operationUpdate.customMirror) }
+            Self.record("Amazon.Lambda.StepDetails.customMirror", expected: 5) { Benchmark.consume(stepDetails.customMirror) }
+        }
+
+        @Test
+        func `Addresses of a region`() {
+            Self.record("Amazon.Lambda.origin(region:)", expected: 3) { Benchmark.consume(Amazon.Lambda.origin(region: "eu-west-1")) }
+            Self.record("Amazon.Lambda.dualStackOrigin(region:)", expected: 3) { Benchmark.consume(Amazon.Lambda.dualStackOrigin(region: "eu-west-1")) }
+            Self.record("Amazon.Lambda.fipsOrigin(region:)", expected: 3) { Benchmark.consume(Amazon.Lambda.fipsOrigin(region: "eu-west-1")) }
+            Self.record("Amazon.Lambda.fipsDualStackOrigin(region:)", expected: 3) { Benchmark.consume(Amazon.Lambda.fipsDualStackOrigin(region: "eu-west-1")) }
+        }
     }
 #endif
