@@ -40,7 +40,7 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
-        .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["AmazonEventStream", "Either", "Interface", "JSON", "Stream"]),
+        .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["AmazonEventStream", "Either", "Form", "Interface", "JSON", "Stream"]),
         .package(
             url: "https://github.com/rule-codes/http-client",
             branch: "main",
