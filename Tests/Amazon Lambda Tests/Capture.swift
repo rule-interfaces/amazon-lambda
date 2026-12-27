@@ -6,7 +6,6 @@ import HTTP_Router_Interface
 import IETF_RFC_9110
 import Synchronization
 
-/// Answers every request with one reply and keeps what was asked.
 final class Capture: Sendable {
     // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
     private let asked = Mutex<[HTTP.Router.Request]>([])

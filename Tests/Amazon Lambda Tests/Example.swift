@@ -15,7 +15,6 @@ struct Example: Sendable, CustomStringConvertible {
 }
 
 extension Example {
-    /// What one side of an example puts on the wire, as the model binds its members.
     struct Wire: Sendable {
         var path = ""
         var query: [String] = []
@@ -26,8 +25,6 @@ extension Example {
 
     static func all() throws -> [Self] {
         let folder = #filePath.split(separator: "/", omittingEmptySubsequences: false).dropLast(2).joined(separator: "/")
-        // The model's examples write a timestamp as text, while the service's protocol, restJson1, sends seconds since 1970:
-        // the one such text is read here as the number that protocol sends.
         let model = String(decoding: try File(File.Path("\(folder)/Fixtures/smithy.json")).read.bytes().map(\.bitPattern), as: UTF8.self)
             .replacing("\"2016-11-21T19:49:20.006Z\"", with: "1479757760.006")
         let content = model.utf8.map(Byte.init(bitPattern:))
