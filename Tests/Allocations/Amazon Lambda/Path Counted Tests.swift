@@ -175,7 +175,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Layers.getLayerVersionByArn of the chain`() async {
-            let path = Self.path(answering: #"{"CompatibleRuntimes":["python3.8"],"Content":{"CodeSha256":"6x+xmpl/M3BnQUk7gS9sGmfeFsR/npojXoA3fZUv4eU=","CodeSize":9529009,"Location":"https://awslambda-us-east-2-layers.s3.us-east-2.amazonaws.com/snapshots/123456789012/blank-python-lib-e5212378-xmpl-44ee-8398-9d8ec5113949?versionId=WbZnvf..."},"CreatedDate":"2020-03-31T00:35:18.949+0000","Description":"Dependencies for the blank-python sample app.","LayerArn":"arn:aws:lambda:us-east-2:123456789012:layer:blank-python-lib","LayerVersionArn":"arn:aws:lambda:us-east-2:123456789012:layer:blank-python-lib:3","Version":3}"#)
+            let path = Self.path(
+                answering:
+                    #"{"CompatibleRuntimes":["python3.8"],"Content":{"CodeSha256":"6x+xmpl/M3BnQUk7gS9sGmfeFsR/npojXoA3fZUv4eU=","CodeSize":9529009,"Location":"https://awslambda-us-east-2-layers.s3.us-east-2.amazonaws.com/snapshots/123456789012/blank-python-lib-e5212378-xmpl-44ee-8398-9d8ec5113949?versionId=WbZnvf..."},"CreatedDate":"2020-03-31T00:35:18.949+0000","Description":"Dependencies for the blank-python sample app.","LayerArn":"arn:aws:lambda:us-east-2:123456789012:layer:blank-python-lib","LayerVersionArn":"arn:aws:lambda:us-east-2:123456789012:layer:blank-python-lib:3","Version":3}"#
+            )
             Self.record("Amazon.Lambda.Path.Layers.getLayerVersionByArn(arn:)", expected: 20) {
                 do { Benchmark.consume(try await path.layers.getLayerVersionByArn(arn: "a")) } catch {}
             }
@@ -183,7 +186,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Layers.listLayers of the chain`() async {
-            let path = Self.path(answering: #"{"Layers":[{"LatestMatchingVersion":{"CompatibleRuntimes":["python3.6","python3.7"],"CreatedDate":"2018-11-15T00:37:46.592+0000","Description":"My layer","LayerVersionArn":"arn:aws:lambda:us-east-2:123456789012:layer:my-layer:2","Version":2},"LayerArn":"arn:aws:lambda:us-east-2:123456789012:layer:my-layer","LayerName":"my-layer"}]}"#)
+            let path = Self.path(
+                answering:
+                    #"{"Layers":[{"LatestMatchingVersion":{"CompatibleRuntimes":["python3.6","python3.7"],"CreatedDate":"2018-11-15T00:37:46.592+0000","Description":"My layer","LayerVersionArn":"arn:aws:lambda:us-east-2:123456789012:layer:my-layer:2","Version":2},"LayerArn":"arn:aws:lambda:us-east-2:123456789012:layer:my-layer","LayerName":"my-layer"}]}"#
+            )
             Self.record("Amazon.Lambda.Path.Layers.listLayers(compatibleArchitecture:compatibleRuntime:marker:maxItems:states:)", expected: 14) {
                 do { Benchmark.consume(try await path.layers.listLayers()) } catch {}
             }
@@ -199,7 +205,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Functions.listFunctions of the chain`() async {
-            let path = Self.path(answering: #"{"Functions":[{"CodeSha256":"dBG9m8SGdmlEjw/JYXlhhvCrAv5TxvXsbL/RMr0fT/I=","CodeSize":294,"Description":"","FunctionArn":"arn:aws:lambda:us-west-2:123456789012:function:helloworld","FunctionName":"helloworld","Handler":"helloworld.handler","LastModified":"2019-09-23T18:32:33.857+0000","MemorySize":128,"RevisionId":"1718e831-badf-4253-9518-d0644210af7b","Role":"arn:aws:iam::123456789012:role/service-role/MyTestFunction-role-zgur6bf4","Runtime":"nodejs10.x","Timeout":3,"TracingConfig":{"Mode":"PassThrough"},"Version":"$LATEST"},{"CodeSha256":"sU0cJ2/hOZevwV/lTxCuQqK3gDZP3i8gUoqUUVRmY6E=","CodeSize":266,"Description":"","DurableConfig":{"ExecutionTimeout":31622400,"RetentionPeriodInDays":30},"FunctionArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function","FunctionName":"my-function","Handler":"index.handler","LastModified":"2019-10-01T16:47:28.490+0000","MemorySize":256,"RevisionId":"93017fc9-59cb-41dc-901b-4845ce4bf668","Role":"arn:aws:iam::123456789012:role/service-role/helloWorldPython-role-uy3l9qyq","Runtime":"nodejs10.x","Timeout":3,"TracingConfig":{"Mode":"PassThrough"},"Version":"$LATEST","VpcConfig":{"SecurityGroupIds":[],"SubnetIds":[],"VpcId":""}}],"NextMarker":""}"#)
+            let path = Self.path(
+                answering:
+                    #"{"Functions":[{"CodeSha256":"dBG9m8SGdmlEjw/JYXlhhvCrAv5TxvXsbL/RMr0fT/I=","CodeSize":294,"Description":"","FunctionArn":"arn:aws:lambda:us-west-2:123456789012:function:helloworld","FunctionName":"helloworld","Handler":"helloworld.handler","LastModified":"2019-09-23T18:32:33.857+0000","MemorySize":128,"RevisionId":"1718e831-badf-4253-9518-d0644210af7b","Role":"arn:aws:iam::123456789012:role/service-role/MyTestFunction-role-zgur6bf4","Runtime":"nodejs10.x","Timeout":3,"TracingConfig":{"Mode":"PassThrough"},"Version":"$LATEST"},{"CodeSha256":"sU0cJ2/hOZevwV/lTxCuQqK3gDZP3i8gUoqUUVRmY6E=","CodeSize":266,"Description":"","DurableConfig":{"ExecutionTimeout":31622400,"RetentionPeriodInDays":30},"FunctionArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function","FunctionName":"my-function","Handler":"index.handler","LastModified":"2019-10-01T16:47:28.490+0000","MemorySize":256,"RevisionId":"93017fc9-59cb-41dc-901b-4845ce4bf668","Role":"arn:aws:iam::123456789012:role/service-role/helloWorldPython-role-uy3l9qyq","Runtime":"nodejs10.x","Timeout":3,"TracingConfig":{"Mode":"PassThrough"},"Version":"$LATEST","VpcConfig":{"SecurityGroupIds":[],"SubnetIds":[],"VpcId":""}}],"NextMarker":""}"#
+            )
             Self.record("Amazon.Lambda.Path.Functions.listFunctions(masterRegion:functionVersion:marker:maxItems:)", expected: 21) {
                 do { Benchmark.consume(try await path.functions.listFunctions()) } catch {}
             }
@@ -207,8 +216,14 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Functions.createFunction of the chain`() async {
-            let path = Self.path(answering: #"{"CodeSha256":"YFgDgEKG3ugvF1+pX64gV6tu9qNuIYNUdgJm8nCxsm4=","CodeSize":5797206,"Description":"Process image objects from Amazon S3.","DurableConfig":{"ExecutionTimeout":31622400,"RetentionPeriodInDays":30},"Environment":{"Variables":{"BUCKET":"my-bucket-1xpuxmplzrlbh","PREFIX":"inbound"}},"FunctionArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function","FunctionName":"my-function","Handler":"index.handler","KMSKeyArn":"arn:aws:kms:us-west-2:123456789012:key/b0844d6c-xmpl-4463-97a4-d49f50839966","LastModified":"2020-04-10T19:06:32.563+0000","LastUpdateStatus":"Successful","MemorySize":256,"RevisionId":"b75dcd81-xmpl-48a8-a75a-93ba8b5b9727","Role":"arn:aws:iam::123456789012:role/lambda-role","Runtime":"nodejs12.x","State":"Active","Timeout":15,"TracingConfig":{"Mode":"Active"},"Version":"1"}"#)
-            Self.record("Amazon.Lambda.Path.Functions.createFunction(functionName:role:code:runtime:handler:description:timeout:memorySize:publish:publishTo:vpcConfig:packageType:deadLetterConfig:environment:kmsKeyArn:tracingConfig:tags:layers:fileSystemConfigs:codeSigningConfigArn:imageConfig:architectures:ephemeralStorage:snapStart:loggingConfig:tenancyConfig:capacityProviderConfig:durableConfig:runtimeConfig:acceleratorConfig:)", expected: 31) {
+            let path = Self.path(
+                answering:
+                    #"{"CodeSha256":"YFgDgEKG3ugvF1+pX64gV6tu9qNuIYNUdgJm8nCxsm4=","CodeSize":5797206,"Description":"Process image objects from Amazon S3.","DurableConfig":{"ExecutionTimeout":31622400,"RetentionPeriodInDays":30},"Environment":{"Variables":{"BUCKET":"my-bucket-1xpuxmplzrlbh","PREFIX":"inbound"}},"FunctionArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function","FunctionName":"my-function","Handler":"index.handler","KMSKeyArn":"arn:aws:kms:us-west-2:123456789012:key/b0844d6c-xmpl-4463-97a4-d49f50839966","LastModified":"2020-04-10T19:06:32.563+0000","LastUpdateStatus":"Successful","MemorySize":256,"RevisionId":"b75dcd81-xmpl-48a8-a75a-93ba8b5b9727","Role":"arn:aws:iam::123456789012:role/lambda-role","Runtime":"nodejs12.x","State":"Active","Timeout":15,"TracingConfig":{"Mode":"Active"},"Version":"1"}"#
+            )
+            Self.record(
+                "Amazon.Lambda.Path.Functions.createFunction(functionName:role:code:runtime:handler:description:timeout:memorySize:publish:publishTo:vpcConfig:packageType:deadLetterConfig:environment:kmsKeyArn:tracingConfig:tags:layers:fileSystemConfigs:codeSigningConfigArn:imageConfig:architectures:ephemeralStorage:snapStart:loggingConfig:tenancyConfig:capacityProviderConfig:durableConfig:runtimeConfig:acceleratorConfig:)",
+                expected: 31
+            ) {
                 do { Benchmark.consume(try await path.functions.createFunction(functionName: "a", role: "a", code: .init())) } catch {}
             }
         }
@@ -224,8 +239,19 @@
         @Test(.timeLimit(.minutes(1)))
         func `Call CapacityProviders.createCapacityProvider of the chain`() async {
             let path = Self.path(answering: #"{}"#)
-            Self.record("Amazon.Lambda.Path.CapacityProviders.createCapacityProvider(capacityProviderName:vpcConfig:permissionsConfig:instanceRequirements:capacityProviderScalingConfig:kmsKeyArn:tags:propagateTags:telemetryConfig:)", expected: 18) {
-                do { Benchmark.consume(try await path.capacityProviders.createCapacityProvider(capacityProviderName: "a", vpcConfig: .init(subnetIds: [], securityGroupIds: []), permissionsConfig: .init(capacityProviderOperatorRoleArn: "a"))) } catch {}
+            Self.record(
+                "Amazon.Lambda.Path.CapacityProviders.createCapacityProvider(capacityProviderName:vpcConfig:permissionsConfig:instanceRequirements:capacityProviderScalingConfig:kmsKeyArn:tags:propagateTags:telemetryConfig:)",
+                expected: 18
+            ) {
+                do {
+                    Benchmark.consume(
+                        try await path.capacityProviders.createCapacityProvider(
+                            capacityProviderName: "a",
+                            vpcConfig: .init(subnetIds: [], securityGroupIds: []),
+                            permissionsConfig: .init(capacityProviderOperatorRoleArn: "a")
+                        )
+                    )
+                } catch {}
             }
         }
 
@@ -247,7 +273,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call EventSourceMappings.listEventSourceMappings of the chain`() async {
-            let path = Self.path(answering: #"{"EventSourceMappings":[{"BatchSize":5,"EventSourceArn":"arn:aws:sqs:us-west-2:123456789012:mySQSqueue","FunctionArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function","LastModified":1569284520.333,"State":"Enabled","StateTransitionReason":"USER_INITIATED","UUID":"a1b2c3d4-5678-90ab-cdef-11111EXAMPLE"}]}"#)
+            let path = Self.path(
+                answering:
+                    #"{"EventSourceMappings":[{"BatchSize":5,"EventSourceArn":"arn:aws:sqs:us-west-2:123456789012:mySQSqueue","FunctionArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function","LastModified":1569284520.333,"State":"Enabled","StateTransitionReason":"USER_INITIATED","UUID":"a1b2c3d4-5678-90ab-cdef-11111EXAMPLE"}]}"#
+            )
             Self.record("Amazon.Lambda.Path.EventSourceMappings.listEventSourceMappings(eventSourceArn:functionName:marker:maxItems:)", expected: 13) {
                 do { Benchmark.consume(try await path.eventSourceMappings.listEventSourceMappings()) } catch {}
             }
@@ -255,15 +284,24 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call EventSourceMappings.createEventSourceMapping of the chain`() async {
-            let path = Self.path(answering: #"{"BatchSize":5,"EventSourceArn":"arn:aws:sqs:us-west-2:123456789012:my-queue","FunctionArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function","LastModified":1569284520.333,"State":"Creating","StateTransitionReason":"USER_INITIATED","UUID":"a1b2c3d4-5678-90ab-cdef-11111EXAMPLE"}"#)
-            Self.record("Amazon.Lambda.Path.EventSourceMappings.createEventSourceMapping(functionName:eventSourceArn:enabled:batchSize:filterCriteria:kmsKeyArn:metricsConfig:loggingConfig:scalingConfig:maximumBatchingWindowInSeconds:parallelizationFactor:startingPosition:startingPositionTimestamp:destinationConfig:maximumRecordAgeInSeconds:bisectBatchOnFunctionError:maximumRetryAttempts:tags:tumblingWindowInSeconds:topics:queues:sourceAccessConfigurations:selfManagedEventSource:functionResponseTypes:amazonManagedKafkaEventSourceConfig:selfManagedKafkaEventSourceConfig:documentDbEventSourceConfig:provisionedPollerConfig:)", expected: 22) {
+            let path = Self.path(
+                answering:
+                    #"{"BatchSize":5,"EventSourceArn":"arn:aws:sqs:us-west-2:123456789012:my-queue","FunctionArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function","LastModified":1569284520.333,"State":"Creating","StateTransitionReason":"USER_INITIATED","UUID":"a1b2c3d4-5678-90ab-cdef-11111EXAMPLE"}"#
+            )
+            Self.record(
+                "Amazon.Lambda.Path.EventSourceMappings.createEventSourceMapping(functionName:eventSourceArn:enabled:batchSize:filterCriteria:kmsKeyArn:metricsConfig:loggingConfig:scalingConfig:maximumBatchingWindowInSeconds:parallelizationFactor:startingPosition:startingPositionTimestamp:destinationConfig:maximumRecordAgeInSeconds:bisectBatchOnFunctionError:maximumRetryAttempts:tags:tumblingWindowInSeconds:topics:queues:sourceAccessConfigurations:selfManagedEventSource:functionResponseTypes:amazonManagedKafkaEventSourceConfig:selfManagedKafkaEventSourceConfig:documentDbEventSourceConfig:provisionedPollerConfig:)",
+                expected: 22
+            ) {
                 do { Benchmark.consume(try await path.eventSourceMappings.createEventSourceMapping(functionName: "a")) } catch {}
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `Call AccountSettings.getAccountSettings of the chain`() async {
-            let path = Self.path(answering: #"{"AccountLimit":{"CodeSizeUnzipped":262144000,"CodeSizeZipped":52428800,"ConcurrentExecutions":1000,"TotalCodeSize":80530636800,"UnreservedConcurrentExecutions":1000},"AccountUsage":{"FunctionCount":4,"TotalCodeSize":9426}}"#)
+            let path = Self.path(
+                answering:
+                    #"{"AccountLimit":{"CodeSizeUnzipped":262144000,"CodeSizeZipped":52428800,"ConcurrentExecutions":1000,"TotalCodeSize":80530636800,"UnreservedConcurrentExecutions":1000},"AccountUsage":{"FunctionCount":4,"TotalCodeSize":9426}}"#
+            )
             Self.record("Amazon.Lambda.Path.AccountSettings.getAccountSettings()", expected: 8) {
                 do { Benchmark.consume(try await path.accountSettings.getAccountSettings()) } catch {}
             }
@@ -295,7 +333,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Layer.Versions.listLayerVersions of the chain`() async {
-            let path = Self.path(answering: #"{"LayerVersions":[{"CompatibleRuntimes":["java8"],"CreatedDate":"2020-03-18T23:38:42.284+0000","Description":"Dependencies for the blank-java sample app.","LayerVersionArn":"arn:aws:lambda:us-east-2:123456789012:layer:blank-java-lib:7","Version":7},{"CompatibleRuntimes":["java8"],"CreatedDate":"2020-03-17T07:24:21.960+0000","Description":"Dependencies for the blank-java sample app.","LayerVersionArn":"arn:aws:lambda:us-east-2:123456789012:layer:blank-java-lib:6","Version":6}]}"#)
+            let path = Self.path(
+                answering:
+                    #"{"LayerVersions":[{"CompatibleRuntimes":["java8"],"CreatedDate":"2020-03-18T23:38:42.284+0000","Description":"Dependencies for the blank-java sample app.","LayerVersionArn":"arn:aws:lambda:us-east-2:123456789012:layer:blank-java-lib:7","Version":7},{"CompatibleRuntimes":["java8"],"CreatedDate":"2020-03-17T07:24:21.960+0000","Description":"Dependencies for the blank-java sample app.","LayerVersionArn":"arn:aws:lambda:us-east-2:123456789012:layer:blank-java-lib:6","Version":6}]}"#
+            )
             Self.record("Amazon.Lambda.Path.Layer.Versions.listLayerVersions(compatibleArchitecture:compatibleRuntime:marker:maxItems:)", expected: 18) {
                 do { Benchmark.consume(try await path.layer("a").versions.listLayerVersions()) } catch {}
             }
@@ -303,7 +344,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Layer.Versions.publishLayerVersion of the chain`() async {
-            let path = Self.path(answering: #"{"CompatibleRuntimes":["python3.6","python3.7"],"Content":{"CodeSha256":"tv9jJO+rPbXUUXuRKi7CwHzKtLDkDRJLB3cC3Z/ouXo=","CodeSize":169,"Location":"https://awslambda-us-west-2-layers.s3.us-west-2.amazonaws.com/snapshots/123456789012/my-layer-4aaa2fbb-ff77-4b0a-ad92-5b78a716a96a?versionId=27iWyA73cCAYqyH..."},"CreatedDate":"2018-11-14T23:03:52.894+0000","Description":"My Python layer","LayerArn":"arn:aws:lambda:us-west-2:123456789012:layer:my-layer","LayerVersionArn":"arn:aws:lambda:us-west-2:123456789012:layer:my-layer:1","LicenseInfo":"MIT","Version":1}"#)
+            let path = Self.path(
+                answering:
+                    #"{"CompatibleRuntimes":["python3.6","python3.7"],"Content":{"CodeSha256":"tv9jJO+rPbXUUXuRKi7CwHzKtLDkDRJLB3cC3Z/ouXo=","CodeSize":169,"Location":"https://awslambda-us-west-2-layers.s3.us-west-2.amazonaws.com/snapshots/123456789012/my-layer-4aaa2fbb-ff77-4b0a-ad92-5b78a716a96a?versionId=27iWyA73cCAYqyH..."},"CreatedDate":"2018-11-14T23:03:52.894+0000","Description":"My Python layer","LayerArn":"arn:aws:lambda:us-west-2:123456789012:layer:my-layer","LayerVersionArn":"arn:aws:lambda:us-west-2:123456789012:layer:my-layer:1","LicenseInfo":"MIT","Version":1}"#
+            )
             Self.record("Amazon.Lambda.Path.Layer.Versions.publishLayerVersion(content:description:compatibleArchitectures:compatibleRuntimes:licenseInfo:)", expected: 23) {
                 do { Benchmark.consume(try await path.layer("a").versions.publishLayerVersion(content: .init())) } catch {}
             }
@@ -311,7 +355,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Layer.Version.getLayerVersion of the chain`() async {
-            let path = Self.path(answering: #"{"CompatibleRuntimes":["python3.6","python3.7"],"Content":{"CodeSha256":"tv9jJO+rPbXUUXuRKi7CwHzKtLDkDRJLB3cC3Z/ouXo=","CodeSize":169,"Location":"https://awslambda-us-east-2-layers.s3.us-east-2.amazonaws.com/snapshots/123456789012/my-layer-4aaa2fbb-ff77-4b0a-ad92-5b78a716a96a?versionId=27iWyA73cCAYqyH..."},"CreatedDate":"2018-11-14T23:03:52.894+0000","Description":"My Python layer","LayerArn":"arn:aws:lambda:us-east-2:123456789012:layer:my-layer","LayerVersionArn":"arn:aws:lambda:us-east-2:123456789012:layer:my-layer:1","LicenseInfo":"MIT","Version":1}"#)
+            let path = Self.path(
+                answering:
+                    #"{"CompatibleRuntimes":["python3.6","python3.7"],"Content":{"CodeSha256":"tv9jJO+rPbXUUXuRKi7CwHzKtLDkDRJLB3cC3Z/ouXo=","CodeSize":169,"Location":"https://awslambda-us-east-2-layers.s3.us-east-2.amazonaws.com/snapshots/123456789012/my-layer-4aaa2fbb-ff77-4b0a-ad92-5b78a716a96a?versionId=27iWyA73cCAYqyH..."},"CreatedDate":"2018-11-14T23:03:52.894+0000","Description":"My Python layer","LayerArn":"arn:aws:lambda:us-east-2:123456789012:layer:my-layer","LayerVersionArn":"arn:aws:lambda:us-east-2:123456789012:layer:my-layer:1","LicenseInfo":"MIT","Version":1}"#
+            )
             Self.record("Amazon.Lambda.Path.Layer.Version.getLayerVersion()", expected: 16) {
                 do { Benchmark.consume(try await path.layer("a").version(1).getLayerVersion()) } catch {}
             }
@@ -335,7 +382,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Layer.Version.Policy.addLayerVersionPermission of the chain`() async {
-            let path = Self.path(answering: #"{"RevisionId":"35d87451-f796-4a3f-a618-95a3671b0a0c","Statement":"{\"Sid\":\"xaccount\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::223456789012:root\"},\"Action\":\"lambda:GetLayerVersion\",\"Resource\":\"arn:aws:lambda:us-east-2:123456789012:layer:my-layer:1\"}"}"#)
+            let path = Self.path(
+                answering:
+                    #"{"RevisionId":"35d87451-f796-4a3f-a618-95a3671b0a0c","Statement":"{\"Sid\":\"xaccount\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::223456789012:root\"},\"Action\":\"lambda:GetLayerVersion\",\"Resource\":\"arn:aws:lambda:us-east-2:123456789012:layer:my-layer:1\"}"}"#
+            )
             Self.record("Amazon.Lambda.Path.Layer.Version.Policy.addLayerVersionPermission(_:_:)", expected: 24) {
                 do { Benchmark.consume(try await path.layer("a").version(1).policy.addLayerVersionPermission(.init(), .init(statementId: "a", action: "a", principal: "a"))) } catch {}
             }
@@ -351,7 +401,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Function.getFunction of the chain`() async {
-            let path = Self.path(answering: #"{"Code":{"Location":"https://awslambda-us-west-2-tasks.s3.us-west-2.amazonaws.com/snapshots/123456789012/my-function-e7d9d1ed-xmpl-4f79-904a-4b87f2681f30?versionId=sH3TQwBOaUy...","RepositoryType":"S3"},"Configuration":{"CodeSha256":"YFgDgEKG3ugvF1+pX64gV6tu9qNuIYNUdgJm8nCxsm4=","CodeSize":5797206,"Description":"Process image objects from Amazon S3.","DurableConfig":{"ExecutionTimeout":31622400,"RetentionPeriodInDays":30},"Environment":{"Variables":{"BUCKET":"my-bucket-1xpuxmplzrlbh","PREFIX":"inbound"}},"FunctionArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function","FunctionName":"my-function","Handler":"index.handler","KMSKeyArn":"arn:aws:kms:us-west-2:123456789012:key/b0844d6c-xmpl-4463-97a4-d49f50839966","LastModified":"2020-04-10T19:06:32.563+0000","LastUpdateStatus":"Successful","MemorySize":256,"RevisionId":"b75dcd81-xmpl-48a8-a75a-93ba8b5b9727","Role":"arn:aws:iam::123456789012:role/lambda-role","Runtime":"nodejs12.x","State":"Active","Timeout":15,"TracingConfig":{"Mode":"Active"},"Version":"$LATEST"},"Tags":{"DEPARTMENT":"Assets"}}"#)
+            let path = Self.path(
+                answering:
+                    #"{"Code":{"Location":"https://awslambda-us-west-2-tasks.s3.us-west-2.amazonaws.com/snapshots/123456789012/my-function-e7d9d1ed-xmpl-4f79-904a-4b87f2681f30?versionId=sH3TQwBOaUy...","RepositoryType":"S3"},"Configuration":{"CodeSha256":"YFgDgEKG3ugvF1+pX64gV6tu9qNuIYNUdgJm8nCxsm4=","CodeSize":5797206,"Description":"Process image objects from Amazon S3.","DurableConfig":{"ExecutionTimeout":31622400,"RetentionPeriodInDays":30},"Environment":{"Variables":{"BUCKET":"my-bucket-1xpuxmplzrlbh","PREFIX":"inbound"}},"FunctionArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function","FunctionName":"my-function","Handler":"index.handler","KMSKeyArn":"arn:aws:kms:us-west-2:123456789012:key/b0844d6c-xmpl-4463-97a4-d49f50839966","LastModified":"2020-04-10T19:06:32.563+0000","LastUpdateStatus":"Successful","MemorySize":256,"RevisionId":"b75dcd81-xmpl-48a8-a75a-93ba8b5b9727","Role":"arn:aws:iam::123456789012:role/lambda-role","Runtime":"nodejs12.x","State":"Active","Timeout":15,"TracingConfig":{"Mode":"Active"},"Version":"$LATEST"},"Tags":{"DEPARTMENT":"Assets"}}"#
+            )
             Self.record("Amazon.Lambda.Path.Function.getFunction(qualifier:)", expected: 26) {
                 do { Benchmark.consume(try await path.function("a").getFunction()) } catch {}
             }
@@ -423,7 +476,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Function.ProvisionedConcurrency.listProvisionedConcurrencyConfigs of the chain`() async {
-            let path = Self.path(answering: #"{"ProvisionedConcurrencyConfigs":[{"AllocatedProvisionedConcurrentExecutions":100,"AvailableProvisionedConcurrentExecutions":100,"FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function:GREEN","LastModified":"2019-12-31T20:29:00+0000","RequestedProvisionedConcurrentExecutions":100,"Status":"READY"},{"AllocatedProvisionedConcurrentExecutions":100,"AvailableProvisionedConcurrentExecutions":100,"FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function:BLUE","LastModified":"2019-12-31T20:28:49+0000","RequestedProvisionedConcurrentExecutions":100,"Status":"READY"}]}"#)
+            let path = Self.path(
+                answering:
+                    #"{"ProvisionedConcurrencyConfigs":[{"AllocatedProvisionedConcurrentExecutions":100,"AvailableProvisionedConcurrentExecutions":100,"FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function:GREEN","LastModified":"2019-12-31T20:29:00+0000","RequestedProvisionedConcurrentExecutions":100,"Status":"READY"},{"AllocatedProvisionedConcurrentExecutions":100,"AvailableProvisionedConcurrentExecutions":100,"FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function:BLUE","LastModified":"2019-12-31T20:28:49+0000","RequestedProvisionedConcurrentExecutions":100,"Status":"READY"}]}"#
+            )
             Self.record("Amazon.Lambda.Path.Function.ProvisionedConcurrency.listProvisionedConcurrencyConfigs(marker:maxItems:)", expected: 20) {
                 do { Benchmark.consume(try await path.function("a").provisionedConcurrency.listProvisionedConcurrencyConfigs()) } catch {}
             }
@@ -431,7 +487,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Function.ProvisionedConcurrency.getProvisionedConcurrencyConfig of the chain`() async {
-            let path = Self.path(answering: #"{"AllocatedProvisionedConcurrentExecutions":100,"AvailableProvisionedConcurrentExecutions":100,"LastModified":"2019-12-31T20:28:49+0000","RequestedProvisionedConcurrentExecutions":100,"Status":"READY"}"#)
+            let path = Self.path(
+                answering:
+                    #"{"AllocatedProvisionedConcurrentExecutions":100,"AvailableProvisionedConcurrentExecutions":100,"LastModified":"2019-12-31T20:28:49+0000","RequestedProvisionedConcurrentExecutions":100,"Status":"READY"}"#
+            )
             Self.record("Amazon.Lambda.Path.Function.ProvisionedConcurrency.getProvisionedConcurrencyConfig(qualifier:)", expected: 15) {
                 do { Benchmark.consume(try await path.function("a").provisionedConcurrency.getProvisionedConcurrencyConfig(qualifier: "a")) } catch {}
             }
@@ -439,7 +498,9 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Function.ProvisionedConcurrency.putProvisionedConcurrencyConfig of the chain`() async {
-            let path = Self.path(answering: #"{"AllocatedProvisionedConcurrentExecutions":0,"LastModified":"2019-11-21T19:32:12+0000","RequestedProvisionedConcurrentExecutions":100,"Status":"IN_PROGRESS"}"#)
+            let path = Self.path(
+                answering: #"{"AllocatedProvisionedConcurrentExecutions":0,"LastModified":"2019-11-21T19:32:12+0000","RequestedProvisionedConcurrentExecutions":100,"Status":"IN_PROGRESS"}"#
+            )
             Self.record("Amazon.Lambda.Path.Function.ProvisionedConcurrency.putProvisionedConcurrencyConfig(_:_:)", expected: 20) {
                 do { Benchmark.consume(try await path.function("a").provisionedConcurrency.putProvisionedConcurrencyConfig(.init(qualifier: "a"), .init(provisionedConcurrentExecutions: 1))) } catch {}
             }
@@ -455,7 +516,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Function.Policy.getPolicy of the chain`() async {
-            let path = Self.path(answering: #"{"Policy":"{\"Version\":\"2012-10-17\",\"Id\":\"default\",\"Statement\":[{\"Sid\":\"xaccount\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789012:root\"},\"Action\":\"lambda:InvokeFunction\",\"Resource\":\"arn:aws:lambda:us-east-2:123456789012:function:my-function:1\"}]}","RevisionId":"4843f2f6-7c59-4fda-b484-afd0bc0e22b8"}"#)
+            let path = Self.path(
+                answering:
+                    #"{"Policy":"{\"Version\":\"2012-10-17\",\"Id\":\"default\",\"Statement\":[{\"Sid\":\"xaccount\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789012:root\"},\"Action\":\"lambda:InvokeFunction\",\"Resource\":\"arn:aws:lambda:us-east-2:123456789012:function:my-function:1\"}]}","RevisionId":"4843f2f6-7c59-4fda-b484-afd0bc0e22b8"}"#
+            )
             Self.record("Amazon.Lambda.Path.Function.Policy.getPolicy(qualifier:)", expected: 15) {
                 do { Benchmark.consume(try await path.function("a").policy.getPolicy()) } catch {}
             }
@@ -463,7 +527,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Function.Policy.addPermission of the chain`() async {
-            let path = Self.path(answering: #"{"Statement":"{\"Sid\":\"s3\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"s3.amazonaws.com\"},\"Action\":\"lambda:InvokeFunction\",\"Resource\":\"arn:aws:lambda:us-east-2:123456789012:function:my-function\",\"Condition\":{\"StringEquals\":{\"AWS:SourceAccount\":\"123456789012\"},\"ArnLike\":{\"AWS:SourceArn\":\"arn:aws:s3:::my-bucket-1xpuxmplzrlbh\"}}}"}"#)
+            let path = Self.path(
+                answering:
+                    #"{"Statement":"{\"Sid\":\"s3\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"s3.amazonaws.com\"},\"Action\":\"lambda:InvokeFunction\",\"Resource\":\"arn:aws:lambda:us-east-2:123456789012:function:my-function\",\"Condition\":{\"StringEquals\":{\"AWS:SourceAccount\":\"123456789012\"},\"ArnLike\":{\"AWS:SourceArn\":\"arn:aws:s3:::my-bucket-1xpuxmplzrlbh\"}}}"}"#
+            )
             Self.record("Amazon.Lambda.Path.Function.Policy.addPermission(_:_:)", expected: 22) {
                 do { Benchmark.consume(try await path.function("a").policy.addPermission(.init(), .init(statementId: "a", action: "a", principal: "a"))) } catch {}
             }
@@ -495,7 +562,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Function.Aliases.listAliases of the chain`() async {
-            let path = Self.path(answering: #"{"Aliases":[{"AliasArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function:BETA","Description":"Production environment BLUE.","FunctionVersion":"2","Name":"BLUE","RevisionId":"a410117f-xmpl-494e-8035-7e204bb7933b","RoutingConfig":{"AdditionalVersionWeights":{"1":0.7}}},{"AliasArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function:LIVE","Description":"Production environment GREEN.","FunctionVersion":"1","Name":"GREEN","RevisionId":"21d40116-xmpl-40ba-9360-3ea284da1bb5"}]}"#)
+            let path = Self.path(
+                answering:
+                    #"{"Aliases":[{"AliasArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function:BETA","Description":"Production environment BLUE.","FunctionVersion":"2","Name":"BLUE","RevisionId":"a410117f-xmpl-494e-8035-7e204bb7933b","RoutingConfig":{"AdditionalVersionWeights":{"1":0.7}}},{"AliasArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function:LIVE","Description":"Production environment GREEN.","FunctionVersion":"1","Name":"GREEN","RevisionId":"21d40116-xmpl-40ba-9360-3ea284da1bb5"}]}"#
+            )
             Self.record("Amazon.Lambda.Path.Function.Aliases.listAliases(functionVersion:marker:maxItems:)", expected: 16) {
                 do { Benchmark.consume(try await path.function("a").aliases.listAliases()) } catch {}
             }
@@ -503,7 +573,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Function.Aliases.createAlias of the chain`() async {
-            let path = Self.path(answering: #"{"AliasArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function:LIVE","Description":"alias for live version of function","FunctionVersion":"1","Name":"LIVE","RevisionId":"873282ed-xmpl-4dc8-a069-d0c647e470c6"}"#)
+            let path = Self.path(
+                answering:
+                    #"{"AliasArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function:LIVE","Description":"alias for live version of function","FunctionVersion":"1","Name":"LIVE","RevisionId":"873282ed-xmpl-4dc8-a069-d0c647e470c6"}"#
+            )
             Self.record("Amazon.Lambda.Path.Function.Aliases.createAlias(name:functionVersion:description:routingConfig:)", expected: 19) {
                 do { Benchmark.consume(try await path.function("a").aliases.createAlias(name: "a", functionVersion: "a")) } catch {}
             }
@@ -511,7 +584,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Function.Aliases.Item.getAlias of the chain`() async {
-            let path = Self.path(answering: #"{"AliasArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function:BLUE","Description":"Production environment BLUE.","FunctionVersion":"3","Name":"BLUE","RevisionId":"594f41fb-xmpl-4c20-95c7-6ca5f2a92c93"}"#)
+            let path = Self.path(
+                answering:
+                    #"{"AliasArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function:BLUE","Description":"Production environment BLUE.","FunctionVersion":"3","Name":"BLUE","RevisionId":"594f41fb-xmpl-4c20-95c7-6ca5f2a92c93"}"#
+            )
             Self.record("Amazon.Lambda.Path.Function.Aliases.Item.getAlias()", expected: 11) {
                 do { Benchmark.consume(try await path.function("a").aliases.callAsFunction("a").getAlias()) } catch {}
             }
@@ -519,7 +595,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Function.Aliases.Item.updateAlias of the chain`() async {
-            let path = Self.path(answering: #"{"AliasArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function:BLUE","Description":"Production environment BLUE.","FunctionVersion":"2","Name":"BLUE","RevisionId":"594f41fb-xmpl-4c20-95c7-6ca5f2a92c93","RoutingConfig":{"AdditionalVersionWeights":{"1":0.7}}}"#)
+            let path = Self.path(
+                answering:
+                    #"{"AliasArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function:BLUE","Description":"Production environment BLUE.","FunctionVersion":"2","Name":"BLUE","RevisionId":"594f41fb-xmpl-4c20-95c7-6ca5f2a92c93","RoutingConfig":{"AdditionalVersionWeights":{"1":0.7}}}"#
+            )
             Self.record("Amazon.Lambda.Path.Function.Aliases.Item.updateAlias(functionVersion:description:routingConfig:revisionId:)", expected: 20) {
                 do { Benchmark.consume(try await path.function("a").aliases.callAsFunction("a").updateAlias()) } catch {}
             }
@@ -615,7 +694,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Function.EventInvokeConfig.getFunctionEventInvokeConfig of the chain`() async {
-            let path = Self.path(answering: #"{"DestinationConfig":{"OnFailure":{"Destination":"arn:aws:sqs:us-east-2:123456789012:failed-invocations"},"OnSuccess":{}},"FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function:BLUE","LastModified":1479757760.006,"MaximumEventAgeInSeconds":3600,"MaximumRetryAttempts":0}"#)
+            let path = Self.path(
+                answering:
+                    #"{"DestinationConfig":{"OnFailure":{"Destination":"arn:aws:sqs:us-east-2:123456789012:failed-invocations"},"OnSuccess":{}},"FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function:BLUE","LastModified":1479757760.006,"MaximumEventAgeInSeconds":3600,"MaximumRetryAttempts":0}"#
+            )
             Self.record("Amazon.Lambda.Path.Function.EventInvokeConfig.getFunctionEventInvokeConfig(qualifier:)", expected: 12) {
                 do { Benchmark.consume(try await path.function("a").eventInvokeConfig.getFunctionEventInvokeConfig()) } catch {}
             }
@@ -623,7 +705,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Function.EventInvokeConfig.updateFunctionEventInvokeConfig of the chain`() async {
-            let path = Self.path(answering: #"{"DestinationConfig":{"OnFailure":{"Destination":"arn:aws:sqs:us-east-2:123456789012:destination"},"OnSuccess":{}},"FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function:$LATEST","LastModified":1573687896.493,"MaximumEventAgeInSeconds":3600,"MaximumRetryAttempts":0}"#)
+            let path = Self.path(
+                answering:
+                    #"{"DestinationConfig":{"OnFailure":{"Destination":"arn:aws:sqs:us-east-2:123456789012:destination"},"OnSuccess":{}},"FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function:$LATEST","LastModified":1573687896.493,"MaximumEventAgeInSeconds":3600,"MaximumRetryAttempts":0}"#
+            )
             Self.record("Amazon.Lambda.Path.Function.EventInvokeConfig.updateFunctionEventInvokeConfig(_:_:)", expected: 18) {
                 do { Benchmark.consume(try await path.function("a").eventInvokeConfig.updateFunctionEventInvokeConfig(.init(), .init())) } catch {}
             }
@@ -631,7 +716,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Function.EventInvokeConfig.putFunctionEventInvokeConfig of the chain`() async {
-            let path = Self.path(answering: #"{"DestinationConfig":{"OnFailure":{},"OnSuccess":{}},"FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function:$LATEST","LastModified":1479757760.006,"MaximumEventAgeInSeconds":3600,"MaximumRetryAttempts":0}"#)
+            let path = Self.path(
+                answering:
+                    #"{"DestinationConfig":{"OnFailure":{},"OnSuccess":{}},"FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function:$LATEST","LastModified":1479757760.006,"MaximumEventAgeInSeconds":3600,"MaximumRetryAttempts":0}"#
+            )
             Self.record("Amazon.Lambda.Path.Function.EventInvokeConfig.putFunctionEventInvokeConfig(_:_:)", expected: 17) {
                 do { Benchmark.consume(try await path.function("a").eventInvokeConfig.putFunctionEventInvokeConfig(.init(), .init())) } catch {}
             }
@@ -647,7 +735,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Function.EventInvokeConfig.List.listFunctionEventInvokeConfigs of the chain`() async {
-            let path = Self.path(answering: #"{"FunctionEventInvokeConfigs":[{"FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function:GREEN","LastModified":1577824406.719,"MaximumEventAgeInSeconds":1800,"MaximumRetryAttempts":2},{"FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function:BLUE","LastModified":1577824396.653,"MaximumEventAgeInSeconds":3600,"MaximumRetryAttempts":0}]}"#)
+            let path = Self.path(
+                answering:
+                    #"{"FunctionEventInvokeConfigs":[{"FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function:GREEN","LastModified":1577824406.719,"MaximumEventAgeInSeconds":1800,"MaximumRetryAttempts":2},{"FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function:BLUE","LastModified":1577824396.653,"MaximumEventAgeInSeconds":3600,"MaximumRetryAttempts":0}]}"#
+            )
             Self.record("Amazon.Lambda.Path.Function.EventInvokeConfig.List.listFunctionEventInvokeConfigs(marker:maxItems:)", expected: 16) {
                 do { Benchmark.consume(try await path.function("a").eventInvokeConfig.list.listFunctionEventInvokeConfigs()) } catch {}
             }
@@ -655,7 +746,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Function.Configuration.getFunctionConfiguration of the chain`() async {
-            let path = Self.path(answering: #"{"CodeSha256":"YFgDgEKG3ugvF1+pX64gV6tu9qNuIYNUdgJm8nCxsm4=","CodeSize":5797206,"Description":"Process image objects from Amazon S3.","DurableConfig":{"ExecutionTimeout":31622400,"RetentionPeriodInDays":30},"Environment":{"Variables":{"BUCKET":"my-bucket-1xpuxmplzrlbh","PREFIX":"inbound"}},"FunctionArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function","FunctionName":"my-function","Handler":"index.handler","KMSKeyArn":"arn:aws:kms:us-west-2:123456789012:key/b0844d6c-xmpl-4463-97a4-d49f50839966","LastModified":"2020-04-10T19:06:32.563+0000","LastUpdateStatus":"Successful","MemorySize":256,"RevisionId":"b75dcd81-xmpl-48a8-a75a-93ba8b5b9727","Role":"arn:aws:iam::123456789012:role/lambda-role","Runtime":"nodejs12.x","State":"Active","Timeout":15,"TracingConfig":{"Mode":"Active"},"Version":"$LATEST"}"#)
+            let path = Self.path(
+                answering:
+                    #"{"CodeSha256":"YFgDgEKG3ugvF1+pX64gV6tu9qNuIYNUdgJm8nCxsm4=","CodeSize":5797206,"Description":"Process image objects from Amazon S3.","DurableConfig":{"ExecutionTimeout":31622400,"RetentionPeriodInDays":30},"Environment":{"Variables":{"BUCKET":"my-bucket-1xpuxmplzrlbh","PREFIX":"inbound"}},"FunctionArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function","FunctionName":"my-function","Handler":"index.handler","KMSKeyArn":"arn:aws:kms:us-west-2:123456789012:key/b0844d6c-xmpl-4463-97a4-d49f50839966","LastModified":"2020-04-10T19:06:32.563+0000","LastUpdateStatus":"Successful","MemorySize":256,"RevisionId":"b75dcd81-xmpl-48a8-a75a-93ba8b5b9727","Role":"arn:aws:iam::123456789012:role/lambda-role","Runtime":"nodejs12.x","State":"Active","Timeout":15,"TracingConfig":{"Mode":"Active"},"Version":"$LATEST"}"#
+            )
             Self.record("Amazon.Lambda.Path.Function.Configuration.getFunctionConfiguration(qualifier:)", expected: 26) {
                 do { Benchmark.consume(try await path.function("a").configuration.getFunctionConfiguration()) } catch {}
             }
@@ -663,8 +757,14 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Function.Configuration.updateFunctionConfiguration of the chain`() async {
-            let path = Self.path(answering: #"{"CodeSha256":"PFn4S+er27qk+UuZSTKEQfNKG/XNn7QJs90mJgq6oH8=","CodeSize":308,"Description":"","DurableConfig":{"ExecutionTimeout":3600,"RetentionPeriodInDays":45},"FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function","FunctionName":"my-function","Handler":"index.handler","LastModified":"2019-08-14T22:26:11.234+0000","MemorySize":256,"RevisionId":"873282ed-xmpl-4dc8-a069-d0c647e470c6","Role":"arn:aws:iam::123456789012:role/lambda-role","Runtime":"nodejs12.x","Timeout":3,"TracingConfig":{"Mode":"PassThrough"},"Version":"$LATEST"}"#)
-            Self.record("Amazon.Lambda.Path.Function.Configuration.updateFunctionConfiguration(role:handler:description:timeout:memorySize:vpcConfig:environment:runtime:deadLetterConfig:kmsKeyArn:tracingConfig:revisionId:layers:fileSystemConfigs:imageConfig:ephemeralStorage:snapStart:loggingConfig:capacityProviderConfig:durableConfig:runtimeConfig:acceleratorConfig:)", expected: 26) {
+            let path = Self.path(
+                answering:
+                    #"{"CodeSha256":"PFn4S+er27qk+UuZSTKEQfNKG/XNn7QJs90mJgq6oH8=","CodeSize":308,"Description":"","DurableConfig":{"ExecutionTimeout":3600,"RetentionPeriodInDays":45},"FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function","FunctionName":"my-function","Handler":"index.handler","LastModified":"2019-08-14T22:26:11.234+0000","MemorySize":256,"RevisionId":"873282ed-xmpl-4dc8-a069-d0c647e470c6","Role":"arn:aws:iam::123456789012:role/lambda-role","Runtime":"nodejs12.x","Timeout":3,"TracingConfig":{"Mode":"PassThrough"},"Version":"$LATEST"}"#
+            )
+            Self.record(
+                "Amazon.Lambda.Path.Function.Configuration.updateFunctionConfiguration(role:handler:description:timeout:memorySize:vpcConfig:environment:runtime:deadLetterConfig:kmsKeyArn:tracingConfig:revisionId:layers:fileSystemConfigs:imageConfig:ephemeralStorage:snapStart:loggingConfig:capacityProviderConfig:durableConfig:runtimeConfig:acceleratorConfig:)",
+                expected: 26
+            ) {
                 do { Benchmark.consume(try await path.function("a").configuration.updateFunctionConfiguration()) } catch {}
             }
         }
@@ -720,7 +820,10 @@
         @Test(.timeLimit(.minutes(1)))
         func `Call Function.DurableExecutions.listDurableExecutionsByFunction of the chain`() async {
             let path = Self.path(answering: #"{}"#)
-            Self.record("Amazon.Lambda.Path.Function.DurableExecutions.listDurableExecutionsByFunction(qualifier:durableExecutionName:statuses:startedAfter:startedBefore:reverseOrder:marker:maxItems:)", expected: 13) {
+            Self.record(
+                "Amazon.Lambda.Path.Function.DurableExecutions.listDurableExecutionsByFunction(qualifier:durableExecutionName:statuses:startedAfter:startedBefore:reverseOrder:marker:maxItems:)",
+                expected: 13
+            ) {
                 do { Benchmark.consume(try await path.function("a").durableExecutions.listDurableExecutionsByFunction()) } catch {}
             }
         }
@@ -743,7 +846,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Function.Versions.listVersionsByFunction of the chain`() async {
-            let path = Self.path(answering: #"{"Versions":[{"CodeSha256":"YFgDgEKG3ugvF1+pX64gV6tu9qNuIYNUdgJm8nCxsm4=","CodeSize":5797206,"Description":"Process image objects from Amazon S3.","DurableConfig":{"ExecutionTimeout":31622400,"RetentionPeriodInDays":30},"Environment":{"Variables":{"BUCKET":"my-bucket-1xpuxmplzrlbh","PREFIX":"inbound"}},"FunctionArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function","FunctionName":"my-function","Handler":"index.handler","KMSKeyArn":"arn:aws:kms:us-west-2:123456789012:key/b0844d6c-xmpl-4463-97a4-d49f50839966","LastModified":"2020-04-10T19:06:32.563+0000","MemorySize":256,"RevisionId":"850ca006-2d98-4ff4-86db-8766e9d32fe9","Role":"arn:aws:iam::123456789012:role/lambda-role","Runtime":"nodejs12.x","Timeout":15,"TracingConfig":{"Mode":"Active"},"Version":"$LATEST"},{"CodeSha256":"YFgDgEKG3ugvF1+pX64gV6tu9qNuIYNUdgJm8nCxsm4=","CodeSize":5797206,"Description":"Process image objects from Amazon S3.","DurableConfig":{"ExecutionTimeout":31622400,"RetentionPeriodInDays":30},"Environment":{"Variables":{"BUCKET":"my-bucket-1xpuxmplzrlbh","PREFIX":"inbound"}},"FunctionArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function","FunctionName":"my-function","Handler":"index.handler","KMSKeyArn":"arn:aws:kms:us-west-2:123456789012:key/b0844d6c-xmpl-4463-97a4-d49f50839966","LastModified":"2020-04-10T19:06:32.563+0000","MemorySize":256,"RevisionId":"b75dcd81-xmpl-48a8-a75a-93ba8b5b9727","Role":"arn:aws:iam::123456789012:role/lambda-role","Runtime":"nodejs12.x","Timeout":5,"TracingConfig":{"Mode":"Active"},"Version":"1"}]}"#)
+            let path = Self.path(
+                answering:
+                    #"{"Versions":[{"CodeSha256":"YFgDgEKG3ugvF1+pX64gV6tu9qNuIYNUdgJm8nCxsm4=","CodeSize":5797206,"Description":"Process image objects from Amazon S3.","DurableConfig":{"ExecutionTimeout":31622400,"RetentionPeriodInDays":30},"Environment":{"Variables":{"BUCKET":"my-bucket-1xpuxmplzrlbh","PREFIX":"inbound"}},"FunctionArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function","FunctionName":"my-function","Handler":"index.handler","KMSKeyArn":"arn:aws:kms:us-west-2:123456789012:key/b0844d6c-xmpl-4463-97a4-d49f50839966","LastModified":"2020-04-10T19:06:32.563+0000","MemorySize":256,"RevisionId":"850ca006-2d98-4ff4-86db-8766e9d32fe9","Role":"arn:aws:iam::123456789012:role/lambda-role","Runtime":"nodejs12.x","Timeout":15,"TracingConfig":{"Mode":"Active"},"Version":"$LATEST"},{"CodeSha256":"YFgDgEKG3ugvF1+pX64gV6tu9qNuIYNUdgJm8nCxsm4=","CodeSize":5797206,"Description":"Process image objects from Amazon S3.","DurableConfig":{"ExecutionTimeout":31622400,"RetentionPeriodInDays":30},"Environment":{"Variables":{"BUCKET":"my-bucket-1xpuxmplzrlbh","PREFIX":"inbound"}},"FunctionArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function","FunctionName":"my-function","Handler":"index.handler","KMSKeyArn":"arn:aws:kms:us-west-2:123456789012:key/b0844d6c-xmpl-4463-97a4-d49f50839966","LastModified":"2020-04-10T19:06:32.563+0000","MemorySize":256,"RevisionId":"b75dcd81-xmpl-48a8-a75a-93ba8b5b9727","Role":"arn:aws:iam::123456789012:role/lambda-role","Runtime":"nodejs12.x","Timeout":5,"TracingConfig":{"Mode":"Active"},"Version":"1"}]}"#
+            )
             Self.record("Amazon.Lambda.Path.Function.Versions.listVersionsByFunction(marker:maxItems:)", expected: 32) {
                 do { Benchmark.consume(try await path.function("a").versions.listVersionsByFunction()) } catch {}
             }
@@ -751,7 +857,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Function.Versions.publishVersion of the chain`() async {
-            let path = Self.path(answering: #"{"CodeSha256":"YFgDgEKG3ugvF1+pX64gV6tu9qNuIYNUdgJm8nCxsm4=","CodeSize":5797206,"Description":"Process image objects from Amazon S3.","Environment":{"Variables":{"BUCKET":"my-bucket-1xpuxmplzrlbh","PREFIX":"inbound"}},"FunctionArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function","FunctionName":"my-function","Handler":"index.handler","KMSKeyArn":"arn:aws:kms:us-west-2:123456789012:key/b0844d6c-xmpl-4463-97a4-d49f50839966","LastModified":"2020-04-10T19:06:32.563+0000","LastUpdateStatus":"Successful","MemorySize":256,"RevisionId":"b75dcd81-xmpl-48a8-a75a-93ba8b5b9727","Role":"arn:aws:iam::123456789012:role/lambda-role","Runtime":"nodejs12.x","State":"Active","Timeout":5,"TracingConfig":{"Mode":"Active"},"Version":"1"}"#)
+            let path = Self.path(
+                answering:
+                    #"{"CodeSha256":"YFgDgEKG3ugvF1+pX64gV6tu9qNuIYNUdgJm8nCxsm4=","CodeSize":5797206,"Description":"Process image objects from Amazon S3.","Environment":{"Variables":{"BUCKET":"my-bucket-1xpuxmplzrlbh","PREFIX":"inbound"}},"FunctionArn":"arn:aws:lambda:us-west-2:123456789012:function:my-function","FunctionName":"my-function","Handler":"index.handler","KMSKeyArn":"arn:aws:kms:us-west-2:123456789012:key/b0844d6c-xmpl-4463-97a4-d49f50839966","LastModified":"2020-04-10T19:06:32.563+0000","LastUpdateStatus":"Successful","MemorySize":256,"RevisionId":"b75dcd81-xmpl-48a8-a75a-93ba8b5b9727","Role":"arn:aws:iam::123456789012:role/lambda-role","Runtime":"nodejs12.x","State":"Active","Timeout":5,"TracingConfig":{"Mode":"Active"},"Version":"1"}"#
+            )
             Self.record("Amazon.Lambda.Path.Function.Versions.publishVersion(codeSha256:description:revisionId:publishTo:)", expected: 30) {
                 do { Benchmark.consume(try await path.function("a").versions.publishVersion()) } catch {}
             }
@@ -759,8 +868,14 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Function.Code.updateFunctionCode of the chain`() async {
-            let path = Self.path(answering: #"{"CodeSha256":"PFn4S+er27qk+UuZSTKEQfNKG/XNn7QJs90mJgq6oH8=","CodeSize":308,"Description":"","FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function","FunctionName":"my-function","Handler":"index.handler","LastModified":"2019-08-14T22:26:11.234+0000","MemorySize":128,"RevisionId":"873282ed-xmpl-4dc8-a069-d0c647e470c6","Role":"arn:aws:iam::123456789012:role/lambda-role","Runtime":"nodejs12.x","Timeout":3,"TracingConfig":{"Mode":"PassThrough"},"Version":"$LATEST"}"#)
-            Self.record("Amazon.Lambda.Path.Function.Code.updateFunctionCode(zipFile:s3Bucket:s3Key:s3ObjectVersion:s3ObjectStorageMode:imageUri:architectures:publish:publishTo:dryRun:revisionId:sourceKmsKeyArn:)", expected: 24) {
+            let path = Self.path(
+                answering:
+                    #"{"CodeSha256":"PFn4S+er27qk+UuZSTKEQfNKG/XNn7QJs90mJgq6oH8=","CodeSize":308,"Description":"","FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function","FunctionName":"my-function","Handler":"index.handler","LastModified":"2019-08-14T22:26:11.234+0000","MemorySize":128,"RevisionId":"873282ed-xmpl-4dc8-a069-d0c647e470c6","Role":"arn:aws:iam::123456789012:role/lambda-role","Runtime":"nodejs12.x","Timeout":3,"TracingConfig":{"Mode":"PassThrough"},"Version":"$LATEST"}"#
+            )
+            Self.record(
+                "Amazon.Lambda.Path.Function.Code.updateFunctionCode(zipFile:s3Bucket:s3Key:s3ObjectVersion:s3ObjectStorageMode:imageUri:architectures:publish:publishTo:dryRun:revisionId:sourceKmsKeyArn:)",
+                expected: 24
+            ) {
                 do { Benchmark.consume(try await path.function("a").code.updateFunctionCode()) } catch {}
             }
         }
@@ -903,7 +1018,10 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Uuid.getEventSourceMapping of the chain`() async {
-            let path = Self.path(answering: #"{"BatchSize":500,"BisectBatchOnFunctionError":false,"DestinationConfig":{},"EventSourceArn":"arn:aws:sqs:us-east-2:123456789012:mySQSqueue","FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:myFunction","LastModified":1479757760.006,"LastProcessingResult":"No records processed","MaximumRecordAgeInSeconds":604800,"MaximumRetryAttempts":10000,"State":"Creating","StateTransitionReason":"User action","UUID":"14e0db71-xmpl-4eb5-b481-8945cf9d10c2"}"#)
+            let path = Self.path(
+                answering:
+                    #"{"BatchSize":500,"BisectBatchOnFunctionError":false,"DestinationConfig":{},"EventSourceArn":"arn:aws:sqs:us-east-2:123456789012:mySQSqueue","FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:myFunction","LastModified":1479757760.006,"LastProcessingResult":"No records processed","MaximumRecordAgeInSeconds":604800,"MaximumRetryAttempts":10000,"State":"Creating","StateTransitionReason":"User action","UUID":"14e0db71-xmpl-4eb5-b481-8945cf9d10c2"}"#
+            )
             Self.record("Amazon.Lambda.Path.Uuid.getEventSourceMapping()", expected: 20) {
                 do { Benchmark.consume(try await path.uuid("a").getEventSourceMapping()) } catch {}
             }
@@ -911,15 +1029,24 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Uuid.updateEventSourceMapping of the chain`() async {
-            let path = Self.path(answering: #"{"BatchSize":123,"EventSourceArn":"arn:aws:s3:::examplebucket/*","FunctionArn":"arn:aws:lambda:us-west-2:123456789012:function:myFunction","LastModified":1479757760.006,"LastProcessingResult":"","State":"","StateTransitionReason":"","UUID":"a1b2c3d4-5678-90ab-cdef-11111EXAMPLE"}"#)
-            Self.record("Amazon.Lambda.Path.Uuid.updateEventSourceMapping(functionName:enabled:batchSize:filterCriteria:kmsKeyArn:metricsConfig:loggingConfig:scalingConfig:maximumBatchingWindowInSeconds:parallelizationFactor:destinationConfig:maximumRecordAgeInSeconds:bisectBatchOnFunctionError:maximumRetryAttempts:tumblingWindowInSeconds:sourceAccessConfigurations:functionResponseTypes:amazonManagedKafkaEventSourceConfig:selfManagedKafkaEventSourceConfig:documentDbEventSourceConfig:provisionedPollerConfig:)", expected: 23) {
+            let path = Self.path(
+                answering:
+                    #"{"BatchSize":123,"EventSourceArn":"arn:aws:s3:::examplebucket/*","FunctionArn":"arn:aws:lambda:us-west-2:123456789012:function:myFunction","LastModified":1479757760.006,"LastProcessingResult":"","State":"","StateTransitionReason":"","UUID":"a1b2c3d4-5678-90ab-cdef-11111EXAMPLE"}"#
+            )
+            Self.record(
+                "Amazon.Lambda.Path.Uuid.updateEventSourceMapping(functionName:enabled:batchSize:filterCriteria:kmsKeyArn:metricsConfig:loggingConfig:scalingConfig:maximumBatchingWindowInSeconds:parallelizationFactor:destinationConfig:maximumRecordAgeInSeconds:bisectBatchOnFunctionError:maximumRetryAttempts:tumblingWindowInSeconds:sourceAccessConfigurations:functionResponseTypes:amazonManagedKafkaEventSourceConfig:selfManagedKafkaEventSourceConfig:documentDbEventSourceConfig:provisionedPollerConfig:)",
+                expected: 23
+            ) {
                 do { Benchmark.consume(try await path.uuid("a").updateEventSourceMapping()) } catch {}
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Uuid.deleteEventSourceMapping of the chain`() async {
-            let path = Self.path(answering: #"{"BatchSize":5,"EventSourceArn":"arn:aws:sqs:us-west-2:123456789012:my-queue","FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function","LastModified":1479757760.006,"State":"Enabled","StateTransitionReason":"USER_INITIATED","UUID":"14e0db71-xmpl-4eb5-b481-8945cf9d10c2"}"#)
+            let path = Self.path(
+                answering:
+                    #"{"BatchSize":5,"EventSourceArn":"arn:aws:sqs:us-west-2:123456789012:my-queue","FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function","LastModified":1479757760.006,"State":"Enabled","StateTransitionReason":"USER_INITIATED","UUID":"14e0db71-xmpl-4eb5-b481-8945cf9d10c2"}"#
+            )
             Self.record("Amazon.Lambda.Path.Uuid.deleteEventSourceMapping()", expected: 14) {
                 do { Benchmark.consume(try await path.uuid("a").deleteEventSourceMapping()) } catch {}
             }
