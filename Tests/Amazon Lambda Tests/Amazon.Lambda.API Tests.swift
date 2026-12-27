@@ -15,7 +15,9 @@ extension `Amazon.Lambda.API Tests` {
         if example.replied.isDocument { headers.append(field("Content-Type", "application/json")) }
         let lambda = Capture(HTTP.Router.Response(status: .init(example.status), headers: .init(headers), content: example.replied.body))
         let seed = Capture(HTTP.Router.Response(status: .serviceUnavailable))
-        _ = try? await seed.api.accountSettings.getAccountSettings()
+        do {
+            _ = try await seed.api.accountSettings.getAccountSettings()
+        } catch {}
         var asked = try #require(seed.requests.first)
         asked.method = .init(rawValue: example.method) ?? asked.method
         asked.target = .init(unchecked: example.target)
