@@ -36,7 +36,7 @@ extension AmazonLambdaContracts.API.Functions.DurableExecutions.ListDurableExecu
         "2025-12-01/functions"
         \.functionName
         "durable-executions"
-        HTTP.Query.form(AmazonLambdaContracts.API.Functions.DurableExecutions.Request.ListDurableExecutionsByFunctionQuery.self).atLeast(1, "Statuses") { $0.statuses?.count }
+        HTTP.Query.form(AmazonLambdaContracts.API.Functions.DurableExecutions.Request.ListDurableExecutionsByFunctionQuery.self).minimum(1, "Statuses") { $0.statuses?.count }
     }
 }
 

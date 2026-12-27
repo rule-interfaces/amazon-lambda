@@ -44,7 +44,7 @@ extension AmazonLambdaContracts.API.Layers.ListLayers: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "2018-10-31/layers"
-        HTTP.Query.form(AmazonLambdaContracts.API.Layers.Request.ListLayersQuery.self).atLeast(1, "States") { $0.states?.count }
+        HTTP.Query.form(AmazonLambdaContracts.API.Layers.Request.ListLayersQuery.self).minimum(1, "States") { $0.states?.count }
     }
 }
 

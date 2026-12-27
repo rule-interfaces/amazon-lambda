@@ -49,7 +49,7 @@ extension AmazonLambdaContracts.API.Tags.UntagResource: HTTP.Acknowledged {
         .delete
         "2017-03-31/tags"
         \.resource
-        HTTP.Query.form(AmazonLambdaContracts.API.Tags.Request.UntagResourceQuery.self).atLeast(1, "tagKeys") { $0.tagKeys.count }
+        HTTP.Query.form(AmazonLambdaContracts.API.Tags.Request.UntagResourceQuery.self).minimum(1, "tagKeys") { $0.tagKeys.count }
     }
 }
 

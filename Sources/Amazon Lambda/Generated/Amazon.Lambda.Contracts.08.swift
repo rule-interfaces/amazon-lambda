@@ -33,7 +33,7 @@ extension AmazonLambdaContracts.API.Functions.DurableExecutionJobs.ListDurableEx
         "2025-12-01/functions"
         \.functionName
         "durable-execution-jobs"
-        HTTP.Query.form(AmazonLambdaContracts.API.Functions.DurableExecutionJobs.Request.ListDurableExecutionJobsQuery.self).atLeast(1, "JobStatuses") { $0.jobStatuses?.count }
+        HTTP.Query.form(AmazonLambdaContracts.API.Functions.DurableExecutionJobs.Request.ListDurableExecutionJobsQuery.self).minimum(1, "JobStatuses") { $0.jobStatuses?.count }
     }
 }
 
