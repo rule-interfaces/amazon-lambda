@@ -1,10 +1,12 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Amazon_Lambda_Types
     import Benchmark
+    import Byte
     import HTTP
     import HTTP_Router
     import HTTP_Router_Interface
     import IETF_RFC_9110
+    import JSON
     import Testing
 
     extension Allocations {
@@ -57,6 +59,14 @@
             Self.record("Amazon.Lambda.dualStackOrigin(region:)", expected: 3) { Benchmark.consume(Amazon.Lambda.dualStackOrigin(region: "eu-west-1")) }
             Self.record("Amazon.Lambda.fipsOrigin(region:)", expected: 3) { Benchmark.consume(Amazon.Lambda.fipsOrigin(region: "eu-west-1")) }
             Self.record("Amazon.Lambda.fipsDualStackOrigin(region:)", expected: 3) { Benchmark.consume(Amazon.Lambda.fipsDualStackOrigin(region: "eu-west-1")) }
+        }
+
+        @Test
+        func `A choice read from its text`() {
+            let content = "{\"PayloadChunk\":{}}".utf8.map(Byte.init(bitPattern:))
+            Self.record("Amazon.Lambda.Alternatives.parse(_:)", expected: 6) {
+                do throws(JSON.Error) { Benchmark.consume(try Amazon.Lambda.InvokeWithResponseStreamResponseEvent.coder.parse(content.span)) } catch {}
+            }
         }
     }
 #endif
