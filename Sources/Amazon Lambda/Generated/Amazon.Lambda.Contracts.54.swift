@@ -1,8 +1,8 @@
 public import Amazon_Lambda_Types
 public import Byte
 public import HTTP
+public import HTTP_Router_Interface
 public import HTTP_Router_Reply
-public import HTTP_Router_Stream
 
 extension Amazon.Lambda.Path {
     public struct Function: Sendable {
@@ -32,6 +32,7 @@ extension Amazon.Lambda.Path.Function {
         try await self.contract.functions.invoke(functionName: self.functionName, query, headers, request).body
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func invokeAsync(_ request: [Byte]) async throws(Amazon.Lambda.Failure) { _ = try await self.contract.functions.invokeAsync(functionName: self.functionName, request) }
 
     public func invokeWithResponseStream(
@@ -54,6 +55,7 @@ extension Amazon.Lambda.Path.Function {
         try await self.contract.functions.invoke(functionName: self.functionName, query, headers, request)
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func invokeAsyncReply(_ request: [Byte]) async throws(Amazon.Lambda.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, HTTP.Reply.Nothing> {
         try await self.contract.functions.invokeAsync(functionName: self.functionName, request)
     }

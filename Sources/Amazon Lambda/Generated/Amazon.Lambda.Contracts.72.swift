@@ -13,9 +13,21 @@ extension Amazon.Lambda.Path.Function.DurableExecutions {
 
 extension Amazon.Lambda.Path.Function.DurableExecutions.Stop {
     public func stopDurableExecutionsByFunction(
-        _ query: AmazonLambdaContracts.API.Functions.DurableExecutions.Stop.Request.StopDurableExecutionsByFunctionQuery,
-        _ request: AmazonLambdaContracts.API.Functions.DurableExecutions.Stop.Request.StopDurableExecutionsByFunction
+        executionStatuses: [AmazonLambdaContracts.API.Functions.DurableExecutions.Stop.Request.StopDurableExecutionsByFunction.ExecutionStatuses],
+        qualifier: String? = nil,
+        startedBefore: Double? = nil,
+        stopReason: String? = nil,
+        dryRun: Bool? = nil
     ) async throws(Amazon.Lambda.Failure) -> Amazon.Lambda.StopDurableExecutionsByFunctionResponse {
-        try await self.contract.functions.durableExecutions.stop.stopDurableExecutionsByFunction(functionName: self.functionName, query, request)
+        try await self.contract.functions.durableExecutions.stop.stopDurableExecutionsByFunction(
+            functionName: self.functionName,
+            AmazonLambdaContracts.API.Functions.DurableExecutions.Stop.Request.StopDurableExecutionsByFunctionQuery(qualifier: qualifier),
+            AmazonLambdaContracts.API.Functions.DurableExecutions.Stop.Request.StopDurableExecutionsByFunction(
+                executionStatuses: executionStatuses,
+                startedBefore: startedBefore,
+                stopReason: stopReason,
+                dryRun: dryRun
+            )
+        )
     }
 }

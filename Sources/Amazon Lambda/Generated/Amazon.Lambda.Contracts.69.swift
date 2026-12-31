@@ -20,9 +20,13 @@ extension Amazon.Lambda.Path.Function.FunctionScalingConfig {
     }
 
     public func putFunctionScalingConfig(
-        _ query: AmazonLambdaContracts.API.Functions.FunctionScalingConfig.Request.PutFunctionScalingConfigQuery,
-        _ request: AmazonLambdaContracts.API.Functions.FunctionScalingConfig.Request.PutFunctionScalingConfig
+        qualifier: String,
+        functionScalingConfig: Amazon.Lambda.FunctionScalingConfig? = nil
     ) async throws(Amazon.Lambda.Failure) -> Amazon.Lambda.PutFunctionScalingConfigResponse {
-        try await self.contract.functions.functionScalingConfig.putFunctionScalingConfig(functionName: self.functionName, query, request)
+        try await self.contract.functions.functionScalingConfig.putFunctionScalingConfig(
+            functionName: self.functionName,
+            AmazonLambdaContracts.API.Functions.FunctionScalingConfig.Request.PutFunctionScalingConfigQuery(qualifier: qualifier),
+            AmazonLambdaContracts.API.Functions.FunctionScalingConfig.Request.PutFunctionScalingConfig(functionScalingConfig: functionScalingConfig)
+        )
     }
 }

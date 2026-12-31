@@ -16,6 +16,7 @@ extension Amazon.Lambda {
         @Named("Concurrency")
         public var concurrency: Amazon.Lambda.Concurrency?
 
+        @inline(never)
         public init(
             configuration: Amazon.Lambda.FunctionConfiguration? = nil,
             code: Amazon.Lambda.FunctionCodeLocation? = nil,

@@ -18,9 +18,17 @@ extension Amazon.Lambda.Path.Layer.Version.Policy {
     }
 
     public func addLayerVersionPermission(
-        _ query: AmazonLambdaContracts.API.Layers.Versions.Policy.Request.AddLayerVersionPermissionQuery,
-        _ request: AmazonLambdaContracts.API.Layers.Versions.Policy.Request.AddLayerVersionPermission
+        statementId: String,
+        action: String,
+        principal: String,
+        revisionId: String? = nil,
+        organizationId: String? = nil
     ) async throws(Amazon.Lambda.Failure) -> Amazon.Lambda.AddLayerVersionPermissionResponse {
-        try await self.contract.layers.versions.policy.addLayerVersionPermission(layerName: self.layerName, versionNumber: self.versionNumber, query, request)
+        try await self.contract.layers.versions.policy.addLayerVersionPermission(
+            layerName: self.layerName,
+            versionNumber: self.versionNumber,
+            AmazonLambdaContracts.API.Layers.Versions.Policy.Request.AddLayerVersionPermissionQuery(revisionId: revisionId),
+            AmazonLambdaContracts.API.Layers.Versions.Policy.Request.AddLayerVersionPermission(statementId: statementId, action: action, principal: principal, organizationId: organizationId)
+        )
     }
 }

@@ -2,25 +2,45 @@ public import JSON
 
 extension Amazon.Lambda {
     public static func origin(region: String = "us-east-1") -> String {
-        "https://lambda.\(region).amazonaws.com"
+        var address = ""
+        address.reserveCapacity(29 + region.utf8.count)
+        address += "https://lambda."
+        address += region
+        address += ".amazonaws.com"
+        return address
     }
 
     public static func dualStackOrigin(region: String = "us-east-1") -> String {
-        "https://lambda.\(region).api.aws"
+        var address = ""
+        address.reserveCapacity(23 + region.utf8.count)
+        address += "https://lambda."
+        address += region
+        address += ".api.aws"
+        return address
     }
 
     public static func fipsOrigin(region: String = "us-east-1") -> String {
-        "https://lambda-fips.\(region).amazonaws.com"
+        var address = ""
+        address.reserveCapacity(34 + region.utf8.count)
+        address += "https://lambda-fips."
+        address += region
+        address += ".amazonaws.com"
+        return address
     }
 
     public static func fipsDualStackOrigin(region: String = "us-east-1") -> String {
-        "https://lambda-fips.\(region).api.aws"
+        var address = ""
+        address.reserveCapacity(28 + region.utf8.count)
+        address += "https://lambda-fips."
+        address += region
+        address += ".api.aws"
+        return address
     }
 }
 
 extension Amazon.Lambda {
     public static func has(_ json: JSON, _ keys: [String]) -> Bool {
-        let present = Set((json.object ?? []).map(\.key))
+        let present = Swift.Set((json.object ?? []).map(\.key))
         return keys.allSatisfy(present.contains)
     }
 }
@@ -42,12 +62,11 @@ extension Amazon.Lambda {
 
 extension Amazon.Lambda.Alternatives: JSON.Coding {
     public typealias Input = JSON.Span.Stream
-    public typealias Buffer = [UInt8]
     public typealias Failure = JSON.Error
 
     public func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> Output { try read(try JSON.coder.parse(&input)) }
 
-    public func serialize(_ output: borrowing Output, into buffer: inout [UInt8]) throws(JSON.Error) {
+    public func serialize(_ output: borrowing Output, into buffer: inout Buffer) throws(JSON.Error) {
         JSON.Encode.encode(try write(copy output).value, into: &buffer)
     }
 }

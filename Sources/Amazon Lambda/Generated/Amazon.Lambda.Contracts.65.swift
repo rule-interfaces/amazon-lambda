@@ -20,17 +20,37 @@ extension Amazon.Lambda.Path.Function.EventInvokeConfig {
     }
 
     public func updateFunctionEventInvokeConfig(
-        _ query: AmazonLambdaContracts.API.Functions.EventInvokeConfig.Request.UpdateFunctionEventInvokeConfigQuery,
-        _ request: AmazonLambdaContracts.API.Functions.EventInvokeConfig.Request.UpdateFunctionEventInvokeConfig
+        qualifier: String? = nil,
+        maximumRetryAttempts: Int32? = nil,
+        maximumEventAgeInSeconds: Int32? = nil,
+        destinationConfig: Amazon.Lambda.DestinationConfig? = nil
     ) async throws(Amazon.Lambda.Failure) -> Amazon.Lambda.FunctionEventInvokeConfig {
-        try await self.contract.functions.eventInvokeConfig.updateFunctionEventInvokeConfig(functionName: self.functionName, query, request)
+        try await self.contract.functions.eventInvokeConfig.updateFunctionEventInvokeConfig(
+            functionName: self.functionName,
+            AmazonLambdaContracts.API.Functions.EventInvokeConfig.Request.UpdateFunctionEventInvokeConfigQuery(qualifier: qualifier),
+            AmazonLambdaContracts.API.Functions.EventInvokeConfig.Request.UpdateFunctionEventInvokeConfig(
+                maximumRetryAttempts: maximumRetryAttempts,
+                maximumEventAgeInSeconds: maximumEventAgeInSeconds,
+                destinationConfig: destinationConfig
+            )
+        )
     }
 
     public func putFunctionEventInvokeConfig(
-        _ query: AmazonLambdaContracts.API.Functions.EventInvokeConfig.Request.PutFunctionEventInvokeConfigQuery,
-        _ request: AmazonLambdaContracts.API.Functions.EventInvokeConfig.Request.PutFunctionEventInvokeConfig
+        qualifier: String? = nil,
+        maximumRetryAttempts: Int32? = nil,
+        maximumEventAgeInSeconds: Int32? = nil,
+        destinationConfig: Amazon.Lambda.DestinationConfig? = nil
     ) async throws(Amazon.Lambda.Failure) -> Amazon.Lambda.FunctionEventInvokeConfig {
-        try await self.contract.functions.eventInvokeConfig.putFunctionEventInvokeConfig(functionName: self.functionName, query, request)
+        try await self.contract.functions.eventInvokeConfig.putFunctionEventInvokeConfig(
+            functionName: self.functionName,
+            AmazonLambdaContracts.API.Functions.EventInvokeConfig.Request.PutFunctionEventInvokeConfigQuery(qualifier: qualifier),
+            AmazonLambdaContracts.API.Functions.EventInvokeConfig.Request.PutFunctionEventInvokeConfig(
+                maximumRetryAttempts: maximumRetryAttempts,
+                maximumEventAgeInSeconds: maximumEventAgeInSeconds,
+                destinationConfig: destinationConfig
+            )
+        )
     }
 
     public func deleteFunctionEventInvokeConfig(qualifier: String? = nil) async throws(Amazon.Lambda.Failure) {

@@ -72,6 +72,7 @@ extension Amazon.Lambda {
         @Named("ExecutionResumedDetails")
         public var executionResumedDetails: Amazon.Lambda.ExecutionResumedDetails?
 
+        @inline(never)
         public init(
             eventType: Amazon.Lambda.Event.EventType? = nil,
             subType: String? = nil,

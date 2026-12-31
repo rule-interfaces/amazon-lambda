@@ -90,6 +90,7 @@ extension Amazon.Lambda {
         @Named("AcceleratorConfig")
         public var acceleratorConfig: Amazon.Lambda.AcceleratorConfig?
 
+        @inline(never)
         public init(
             functionName: String? = nil,
             functionArn: String? = nil,

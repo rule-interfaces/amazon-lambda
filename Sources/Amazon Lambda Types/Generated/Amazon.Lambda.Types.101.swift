@@ -72,6 +72,7 @@ extension Amazon.Lambda {
         @Named("ProvisionedPollerConfig")
         public var provisionedPollerConfig: Amazon.Lambda.ProvisionedPollerConfig?
 
+        @inline(never)
         public init(
             uuid: String? = nil,
             startingPosition: Amazon.Lambda.EventSourceMappingConfiguration.StartingPosition? = nil,

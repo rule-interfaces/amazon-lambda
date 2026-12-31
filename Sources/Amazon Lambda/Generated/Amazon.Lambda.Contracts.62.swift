@@ -17,17 +17,29 @@ extension Amazon.Lambda.Path.Function.Url {
     }
 
     public func createFunctionUrlConfig(
-        _ query: AmazonLambdaContracts.API.Functions.Url.Request.CreateFunctionUrlConfigQuery,
-        _ request: AmazonLambdaContracts.API.Functions.Url.Request.CreateFunctionUrlConfig
+        authType: AmazonLambdaContracts.API.Functions.Url.Request.CreateFunctionUrlConfig.AuthType,
+        qualifier: String? = nil,
+        cors: Amazon.Lambda.Cors? = nil,
+        invokeMode: AmazonLambdaContracts.API.Functions.Url.Request.CreateFunctionUrlConfig.InvokeMode? = nil
     ) async throws(Amazon.Lambda.Failure) -> Amazon.Lambda.CreateFunctionUrlConfigResponse {
-        try await self.contract.functions.url.createFunctionUrlConfig(functionName: self.functionName, query, request)
+        try await self.contract.functions.url.createFunctionUrlConfig(
+            functionName: self.functionName,
+            AmazonLambdaContracts.API.Functions.Url.Request.CreateFunctionUrlConfigQuery(qualifier: qualifier),
+            AmazonLambdaContracts.API.Functions.Url.Request.CreateFunctionUrlConfig(authType: authType, cors: cors, invokeMode: invokeMode)
+        )
     }
 
     public func updateFunctionUrlConfig(
-        _ query: AmazonLambdaContracts.API.Functions.Url.Request.UpdateFunctionUrlConfigQuery,
-        _ request: AmazonLambdaContracts.API.Functions.Url.Request.UpdateFunctionUrlConfig
+        qualifier: String? = nil,
+        authType: AmazonLambdaContracts.API.Functions.Url.Request.UpdateFunctionUrlConfig.AuthType? = nil,
+        cors: Amazon.Lambda.Cors? = nil,
+        invokeMode: AmazonLambdaContracts.API.Functions.Url.Request.UpdateFunctionUrlConfig.InvokeMode? = nil
     ) async throws(Amazon.Lambda.Failure) -> Amazon.Lambda.UpdateFunctionUrlConfigResponse {
-        try await self.contract.functions.url.updateFunctionUrlConfig(functionName: self.functionName, query, request)
+        try await self.contract.functions.url.updateFunctionUrlConfig(
+            functionName: self.functionName,
+            AmazonLambdaContracts.API.Functions.Url.Request.UpdateFunctionUrlConfigQuery(qualifier: qualifier),
+            AmazonLambdaContracts.API.Functions.Url.Request.UpdateFunctionUrlConfig(authType: authType, cors: cors, invokeMode: invokeMode)
+        )
     }
 
     public func deleteFunctionUrlConfig(qualifier: String? = nil) async throws(Amazon.Lambda.Failure) {

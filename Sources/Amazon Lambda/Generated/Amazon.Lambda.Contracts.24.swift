@@ -252,6 +252,7 @@ extension AmazonLambdaContracts.API.Functions.Request {
         @Named("AcceleratorConfig")
         public var acceleratorConfig: Amazon.Lambda.AcceleratorConfig?
 
+        @inline(never)
         public init(
             functionName: String,
             role: String,
@@ -355,7 +356,7 @@ extension AmazonLambdaContracts.API.Functions.Request {
 }
 
 extension AmazonLambdaContracts.API.Functions.Request {
-    public struct InvokeHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct InvokeHeaders: Hashable, HTTP.Header.Record {
         public var xAmzInvocationType: AmazonLambdaContracts.API.Functions.Request.InvokeHeaders.Values.XAmzInvocationType?
         public var xAmzLogType: AmazonLambdaContracts.API.Functions.Request.InvokeHeaders.Values.XAmzLogType?
         public var xAmzClientContext: String?
@@ -391,7 +392,7 @@ extension AmazonLambdaContracts.API.Functions.Request {
 }
 
 extension AmazonLambdaContracts.API.Functions.Request {
-    public struct InvokeWithResponseStreamHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct InvokeWithResponseStreamHeaders: Hashable, HTTP.Header.Record {
         public var xAmzLogType: AmazonLambdaContracts.API.Functions.Request.InvokeWithResponseStreamHeaders.Values.XAmzLogType?
         public var xAmzClientContext: String?
         public var xAmzTenantId: String?
@@ -416,7 +417,7 @@ extension AmazonLambdaContracts.API.Functions {
 }
 
 extension AmazonLambdaContracts.API.Functions.Reply {
-    public struct InvokeHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct InvokeHeaders: Hashable, HTTP.Header.Record {
         public var xAmzFunctionError: String?
         public var xAmzLogResult: String?
         public var xAmzExecutedVersion: String?
@@ -432,7 +433,7 @@ extension AmazonLambdaContracts.API.Functions.Reply {
 }
 
 extension AmazonLambdaContracts.API.Functions.Reply {
-    public struct InvokeWithResponseStreamHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct InvokeWithResponseStreamHeaders: Hashable, HTTP.Header.Record {
         public var xAmzExecutedVersion: String?
         public var contentType: String?
 

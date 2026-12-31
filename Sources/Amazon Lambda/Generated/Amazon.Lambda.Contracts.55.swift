@@ -27,10 +27,14 @@ extension Amazon.Lambda.Path.Function.ProvisionedConcurrency {
     }
 
     public func putProvisionedConcurrencyConfig(
-        _ query: AmazonLambdaContracts.API.Functions.ProvisionedConcurrency.Request.PutProvisionedConcurrencyConfigQuery,
-        _ request: AmazonLambdaContracts.API.Functions.ProvisionedConcurrency.Request.PutProvisionedConcurrencyConfig
+        qualifier: String,
+        provisionedConcurrentExecutions: Int32
     ) async throws(Amazon.Lambda.Failure) -> Amazon.Lambda.PutProvisionedConcurrencyConfigResponse {
-        try await self.contract.functions.provisionedConcurrency.putProvisionedConcurrencyConfig(functionName: self.functionName, query, request)
+        try await self.contract.functions.provisionedConcurrency.putProvisionedConcurrencyConfig(
+            functionName: self.functionName,
+            AmazonLambdaContracts.API.Functions.ProvisionedConcurrency.Request.PutProvisionedConcurrencyConfigQuery(qualifier: qualifier),
+            AmazonLambdaContracts.API.Functions.ProvisionedConcurrency.Request.PutProvisionedConcurrencyConfig(provisionedConcurrentExecutions: provisionedConcurrentExecutions)
+        )
     }
 
     public func deleteProvisionedConcurrencyConfig(qualifier: String) async throws(Amazon.Lambda.Failure) {

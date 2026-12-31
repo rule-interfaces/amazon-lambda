@@ -20,9 +20,14 @@ extension Amazon.Lambda.Path.Function.RuntimeManagementConfig {
     }
 
     public func putRuntimeManagementConfig(
-        _ query: AmazonLambdaContracts.API.Functions.RuntimeManagementConfig.Request.PutRuntimeManagementConfigQuery,
-        _ request: AmazonLambdaContracts.API.Functions.RuntimeManagementConfig.Request.PutRuntimeManagementConfig
+        updateRuntimeOn: AmazonLambdaContracts.API.Functions.RuntimeManagementConfig.Request.PutRuntimeManagementConfig.UpdateRuntimeOn,
+        qualifier: String? = nil,
+        runtimeVersionArn: String? = nil
     ) async throws(Amazon.Lambda.Failure) -> Amazon.Lambda.PutRuntimeManagementConfigResponse {
-        try await self.contract.functions.runtimeManagementConfig.putRuntimeManagementConfig(functionName: self.functionName, query, request)
+        try await self.contract.functions.runtimeManagementConfig.putRuntimeManagementConfig(
+            functionName: self.functionName,
+            AmazonLambdaContracts.API.Functions.RuntimeManagementConfig.Request.PutRuntimeManagementConfigQuery(qualifier: qualifier),
+            AmazonLambdaContracts.API.Functions.RuntimeManagementConfig.Request.PutRuntimeManagementConfig(updateRuntimeOn: updateRuntimeOn, runtimeVersionArn: runtimeVersionArn)
+        )
     }
 }
