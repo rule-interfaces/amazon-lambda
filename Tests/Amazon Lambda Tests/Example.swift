@@ -100,9 +100,7 @@ extension Example {
     }
 
     static func bytes(_ json: JSON) -> [Byte] {
-        var written: [UInt8] = []
-        do { try JSON.coder.serialize(json, into: &written) } catch { return [] }
-        return written.map(Byte.init(bitPattern:))
+        do { return try JSON.coder.serialize(json) } catch { return [] }
     }
 
     static func text(_ json: JSON) -> String {
