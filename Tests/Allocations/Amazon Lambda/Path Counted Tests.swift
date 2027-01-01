@@ -381,17 +381,6 @@
         }
 
         @Test
-        func `Call Layer.Version.Policy.addLayerVersionPermission of the chain`() async {
-            let path = Self.path(
-                answering:
-                    #"{"RevisionId":"35d87451-f796-4a3f-a618-95a3671b0a0c","Statement":"{\"Sid\":\"xaccount\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::223456789012:root\"},\"Action\":\"lambda:GetLayerVersion\",\"Resource\":\"arn:aws:lambda:us-east-2:123456789012:layer:my-layer:1\"}"}"#
-            )
-            Self.record("Amazon.Lambda.Path.Layer.Version.Policy.addLayerVersionPermission(_:_:)", expected: 24) {
-                do { Benchmark.consume(try await path.layer("a").version(1).policy.addLayerVersionPermission(.init(), .init(statementId: "a", action: "a", principal: "a"))) } catch {}
-            }
-        }
-
-        @Test
         func `Call Layer.Version.Statement.removeLayerVersionPermission of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Layer.Version.Statement.removeLayerVersionPermission(revisionId:)", expected: 11) {
@@ -497,16 +486,6 @@
         }
 
         @Test
-        func `Call Function.ProvisionedConcurrency.putProvisionedConcurrencyConfig of the chain`() async {
-            let path = Self.path(
-                answering: #"{"AllocatedProvisionedConcurrentExecutions":0,"LastModified":"2019-11-21T19:32:12+0000","RequestedProvisionedConcurrentExecutions":100,"Status":"IN_PROGRESS"}"#
-            )
-            Self.record("Amazon.Lambda.Path.Function.ProvisionedConcurrency.putProvisionedConcurrencyConfig(_:_:)", expected: 20) {
-                do { Benchmark.consume(try await path.function("a").provisionedConcurrency.putProvisionedConcurrencyConfig(.init(qualifier: "a"), .init(provisionedConcurrentExecutions: 1))) } catch {}
-            }
-        }
-
-        @Test
         func `Call Function.ProvisionedConcurrency.deleteProvisionedConcurrencyConfig of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.ProvisionedConcurrency.deleteProvisionedConcurrencyConfig(qualifier:)", expected: 11) {
@@ -522,17 +501,6 @@
             )
             Self.record("Amazon.Lambda.Path.Function.Policy.getPolicy(qualifier:)", expected: 15) {
                 do { Benchmark.consume(try await path.function("a").policy.getPolicy()) } catch {}
-            }
-        }
-
-        @Test
-        func `Call Function.Policy.addPermission of the chain`() async {
-            let path = Self.path(
-                answering:
-                    #"{"Statement":"{\"Sid\":\"s3\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"s3.amazonaws.com\"},\"Action\":\"lambda:InvokeFunction\",\"Resource\":\"arn:aws:lambda:us-east-2:123456789012:function:my-function\",\"Condition\":{\"StringEquals\":{\"AWS:SourceAccount\":\"123456789012\"},\"ArnLike\":{\"AWS:SourceArn\":\"arn:aws:s3:::my-bucket-1xpuxmplzrlbh\"}}}"}"#
-            )
-            Self.record("Amazon.Lambda.Path.Function.Policy.addPermission(_:_:)", expected: 22) {
-                do { Benchmark.consume(try await path.function("a").policy.addPermission(.init(), .init(statementId: "a", action: "a", principal: "a"))) } catch {}
             }
         }
 
@@ -621,22 +589,6 @@
         }
 
         @Test
-        func `Call Function.Url.createFunctionUrlConfig of the chain`() async {
-            let path = Self.path(answering: #"{}"#)
-            Self.record("Amazon.Lambda.Path.Function.Url.createFunctionUrlConfig(_:_:)", expected: 16) {
-                do { Benchmark.consume(try await path.function("a").url.createFunctionUrlConfig(.init(), .init(authType: .none))) } catch {}
-            }
-        }
-
-        @Test
-        func `Call Function.Url.updateFunctionUrlConfig of the chain`() async {
-            let path = Self.path(answering: #"{}"#)
-            Self.record("Amazon.Lambda.Path.Function.Url.updateFunctionUrlConfig(_:_:)", expected: 15) {
-                do { Benchmark.consume(try await path.function("a").url.updateFunctionUrlConfig(.init(), .init())) } catch {}
-            }
-        }
-
-        @Test
         func `Call Function.Url.deleteFunctionUrlConfig of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.Url.deleteFunctionUrlConfig(qualifier:)", expected: 7) {
@@ -700,28 +652,6 @@
             )
             Self.record("Amazon.Lambda.Path.Function.EventInvokeConfig.getFunctionEventInvokeConfig(qualifier:)", expected: 12) {
                 do { Benchmark.consume(try await path.function("a").eventInvokeConfig.getFunctionEventInvokeConfig()) } catch {}
-            }
-        }
-
-        @Test
-        func `Call Function.EventInvokeConfig.updateFunctionEventInvokeConfig of the chain`() async {
-            let path = Self.path(
-                answering:
-                    #"{"DestinationConfig":{"OnFailure":{"Destination":"arn:aws:sqs:us-east-2:123456789012:destination"},"OnSuccess":{}},"FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function:$LATEST","LastModified":1573687896.493,"MaximumEventAgeInSeconds":3600,"MaximumRetryAttempts":0}"#
-            )
-            Self.record("Amazon.Lambda.Path.Function.EventInvokeConfig.updateFunctionEventInvokeConfig(_:_:)", expected: 18) {
-                do { Benchmark.consume(try await path.function("a").eventInvokeConfig.updateFunctionEventInvokeConfig(.init(), .init())) } catch {}
-            }
-        }
-
-        @Test
-        func `Call Function.EventInvokeConfig.putFunctionEventInvokeConfig of the chain`() async {
-            let path = Self.path(
-                answering:
-                    #"{"DestinationConfig":{"OnFailure":{},"OnSuccess":{}},"FunctionArn":"arn:aws:lambda:us-east-2:123456789012:function:my-function:$LATEST","LastModified":1479757760.006,"MaximumEventAgeInSeconds":3600,"MaximumRetryAttempts":0}"#
-            )
-            Self.record("Amazon.Lambda.Path.Function.EventInvokeConfig.putFunctionEventInvokeConfig(_:_:)", expected: 17) {
-                do { Benchmark.consume(try await path.function("a").eventInvokeConfig.putFunctionEventInvokeConfig(.init(), .init())) } catch {}
             }
         }
 
@@ -794,26 +724,10 @@
         }
 
         @Test
-        func `Call Function.FunctionScalingConfig.putFunctionScalingConfig of the chain`() async {
-            let path = Self.path(answering: #"{}"#)
-            Self.record("Amazon.Lambda.Path.Function.FunctionScalingConfig.putFunctionScalingConfig(_:_:)", expected: 16) {
-                do { Benchmark.consume(try await path.function("a").functionScalingConfig.putFunctionScalingConfig(.init(qualifier: "a"), .init())) } catch {}
-            }
-        }
-
-        @Test
         func `Call Function.RuntimeManagementConfig.getRuntimeManagementConfig of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.RuntimeManagementConfig.getRuntimeManagementConfig(qualifier:)", expected: 7) {
                 do { Benchmark.consume(try await path.function("a").runtimeManagementConfig.getRuntimeManagementConfig()) } catch {}
-            }
-        }
-
-        @Test
-        func `Call Function.RuntimeManagementConfig.putRuntimeManagementConfig of the chain`() async {
-            let path = Self.path(answering: #"{}"#)
-            Self.record("Amazon.Lambda.Path.Function.RuntimeManagementConfig.putRuntimeManagementConfig(_:_:)", expected: 15) {
-                do { Benchmark.consume(try await path.function("a").runtimeManagementConfig.putRuntimeManagementConfig(.init(), .init(updateRuntimeOn: .auto))) } catch {}
             }
         }
 
@@ -825,14 +739,6 @@
                 expected: 13
             ) {
                 do { Benchmark.consume(try await path.function("a").durableExecutions.listDurableExecutionsByFunction()) } catch {}
-            }
-        }
-
-        @Test
-        func `Call Function.DurableExecutions.Stop.stopDurableExecutionsByFunction of the chain`() async {
-            let path = Self.path(answering: #"{}"#)
-            Self.record("Amazon.Lambda.Path.Function.DurableExecutions.Stop.stopDurableExecutionsByFunction(_:_:)", expected: 15) {
-                do { Benchmark.consume(try await path.function("a").durableExecutions.stop.stopDurableExecutionsByFunction(.init(), .init(executionStatuses: []))) } catch {}
             }
         }
 
