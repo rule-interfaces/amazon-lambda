@@ -1,4 +1,5 @@
 public import Amazon_Lambda_Types
+public import Async_Sequence
 public import Byte
 import Coder_Macros
 public import Form
@@ -57,7 +58,7 @@ extension AmazonLambdaContracts.API {
             ) async throws(Amazon.Lambda.Failure)
                 -> HTTP.Reply.Message<
                     AmazonLambdaContracts.API.Functions.Reply.InvokeWithResponseStreamHeaders,
-                    HTTP.Stream<Amazon.Lambda.InvokeWithResponseStreamResponseEvent, Amazon.Lambda.Failure>
+                    Async.Sequence.Witness<Amazon.Lambda.InvokeWithResponseStreamResponseEvent, Amazon.Lambda.Failure>
                 >
         }
     }

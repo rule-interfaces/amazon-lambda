@@ -1,7 +1,7 @@
 public import Amazon_Lambda_Types
+public import Async_Sequence
 public import Byte
 public import HTTP
-public import HTTP_Router_Interface
 public import HTTP_Router_Reply
 
 extension Amazon.Lambda.Path {
@@ -39,7 +39,7 @@ extension Amazon.Lambda.Path.Function {
         _ query: AmazonLambdaContracts.API.Functions.Request.InvokeWithResponseStreamQuery,
         _ headers: AmazonLambdaContracts.API.Functions.Request.InvokeWithResponseStreamHeaders,
         _ request: [Byte]
-    ) async throws(Amazon.Lambda.Failure) -> HTTP.Stream<Amazon.Lambda.InvokeWithResponseStreamResponseEvent, Amazon.Lambda.Failure> {
+    ) async throws(Amazon.Lambda.Failure) -> Async.Sequence.Witness<Amazon.Lambda.InvokeWithResponseStreamResponseEvent, Amazon.Lambda.Failure> {
         try await self.contract.functions.invokeWithResponseStream(functionName: self.functionName, query, headers, request).body
     }
 
@@ -65,7 +65,10 @@ extension Amazon.Lambda.Path.Function {
         _ headers: AmazonLambdaContracts.API.Functions.Request.InvokeWithResponseStreamHeaders,
         _ request: [Byte]
     ) async throws(Amazon.Lambda.Failure)
-        -> HTTP.Reply.Message<AmazonLambdaContracts.API.Functions.Reply.InvokeWithResponseStreamHeaders, HTTP.Stream<Amazon.Lambda.InvokeWithResponseStreamResponseEvent, Amazon.Lambda.Failure>>
+        -> HTTP.Reply.Message<
+            AmazonLambdaContracts.API.Functions.Reply.InvokeWithResponseStreamHeaders,
+            Async.Sequence.Witness<Amazon.Lambda.InvokeWithResponseStreamResponseEvent, Amazon.Lambda.Failure>
+        >
     {
         try await self.contract.functions.invokeWithResponseStream(functionName: self.functionName, query, headers, request)
     }
