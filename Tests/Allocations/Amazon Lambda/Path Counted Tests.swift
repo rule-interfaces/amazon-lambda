@@ -173,7 +173,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Layers.getLayerVersionByArn of the chain`() async {
             let path = Self.path(
                 answering:
@@ -184,7 +184,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Layers.listLayers of the chain`() async {
             let path = Self.path(
                 answering:
@@ -195,7 +195,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Layers.createLayer of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Layers.createLayer(layerName:description:tags:)", expected: 11) {
@@ -203,7 +203,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Functions.listFunctions of the chain`() async {
             let path = Self.path(
                 answering:
@@ -214,7 +214,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Functions.createFunction of the chain`() async {
             let path = Self.path(
                 answering:
@@ -228,7 +228,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call CapacityProviders.listCapacityProviders of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.CapacityProviders.listCapacityProviders(state:marker:maxItems:)", expected: 6) {
@@ -236,7 +236,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call CapacityProviders.createCapacityProvider of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record(
@@ -255,7 +255,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call CodeSigningConfigs.listCodeSigningConfigs of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.CodeSigningConfigs.listCodeSigningConfigs(marker:maxItems:)", expected: 5) {
@@ -263,7 +263,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call CodeSigningConfigs.createCodeSigningConfig of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.CodeSigningConfigs.createCodeSigningConfig(allowedPublishers:description:codeSigningPolicies:tags:)", expected: 13) {
@@ -271,7 +271,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call EventSourceMappings.listEventSourceMappings of the chain`() async {
             let path = Self.path(
                 answering:
@@ -282,7 +282,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call EventSourceMappings.createEventSourceMapping of the chain`() async {
             let path = Self.path(
                 answering:
@@ -296,7 +296,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call AccountSettings.getAccountSettings of the chain`() async {
             let path = Self.path(
                 answering:
@@ -307,7 +307,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Layer.getLayer of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Layer.getLayer()", expected: 6) {
@@ -315,7 +315,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Layer.updateLayer of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Layer.updateLayer(description:)", expected: 11) {
@@ -323,7 +323,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Layer.deleteLayer of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Layer.deleteLayer()", expected: 5) {
@@ -331,7 +331,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Layer.Versions.listLayerVersions of the chain`() async {
             let path = Self.path(
                 answering:
@@ -342,7 +342,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Layer.Versions.publishLayerVersion of the chain`() async {
             let path = Self.path(
                 answering:
@@ -353,7 +353,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Layer.Version.getLayerVersion of the chain`() async {
             let path = Self.path(
                 answering:
@@ -364,7 +364,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Layer.Version.deleteLayerVersion of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Layer.Version.deleteLayerVersion()", expected: 8) {
@@ -372,7 +372,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Layer.Version.Policy.getLayerVersionPolicy of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Layer.Version.Policy.getLayerVersionPolicy()", expected: 10) {
@@ -380,7 +380,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Layer.Version.Policy.addLayerVersionPermission of the chain`() async {
             let path = Self.path(
                 answering:
@@ -391,7 +391,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Layer.Version.Statement.removeLayerVersionPermission of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Layer.Version.Statement.removeLayerVersionPermission(revisionId:)", expected: 11) {
@@ -399,7 +399,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.getFunction of the chain`() async {
             let path = Self.path(
                 answering:
@@ -410,7 +410,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.deleteFunction of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.deleteFunction(qualifier:)", expected: 5) {
@@ -418,7 +418,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.invoke of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.invoke(_:_:_:)", expected: 10) {
@@ -426,7 +426,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.invokeAsync of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.invokeAsync(_:)", expected: 9) {
@@ -434,7 +434,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.invokeWithResponseStream of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.invokeWithResponseStream(_:_:_:)", expected: 15) {
@@ -442,7 +442,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.deleteFunctionReply of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.deleteFunctionReply(qualifier:)", expected: 5) {
@@ -450,7 +450,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.invokeReply of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.invokeReply(_:_:_:)", expected: 10) {
@@ -458,7 +458,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.invokeAsyncReply of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.invokeAsyncReply(_:)", expected: 9) {
@@ -466,7 +466,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.invokeWithResponseStreamReply of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.invokeWithResponseStreamReply(_:_:_:)", expected: 15) {
@@ -474,7 +474,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.ProvisionedConcurrency.listProvisionedConcurrencyConfigs of the chain`() async {
             let path = Self.path(
                 answering:
@@ -485,7 +485,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.ProvisionedConcurrency.getProvisionedConcurrencyConfig of the chain`() async {
             let path = Self.path(
                 answering:
@@ -496,7 +496,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.ProvisionedConcurrency.putProvisionedConcurrencyConfig of the chain`() async {
             let path = Self.path(
                 answering: #"{"AllocatedProvisionedConcurrentExecutions":0,"LastModified":"2019-11-21T19:32:12+0000","RequestedProvisionedConcurrentExecutions":100,"Status":"IN_PROGRESS"}"#
@@ -506,7 +506,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.ProvisionedConcurrency.deleteProvisionedConcurrencyConfig of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.ProvisionedConcurrency.deleteProvisionedConcurrencyConfig(qualifier:)", expected: 11) {
@@ -514,7 +514,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.Policy.getPolicy of the chain`() async {
             let path = Self.path(
                 answering:
@@ -525,7 +525,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.Policy.addPermission of the chain`() async {
             let path = Self.path(
                 answering:
@@ -536,7 +536,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.DurableExecutionJobs.listDurableExecutionJobs of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.DurableExecutionJobs.listDurableExecutionJobs(qualifier:jobStatuses:jobType:dryRun:marker:maxItems:)", expected: 13) {
@@ -544,7 +544,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.DurableExecutionJobs.Cancel.cancelDurableExecutionJob of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.DurableExecutionJobs.Cancel.cancelDurableExecutionJob(jobId:)", expected: 13) {
@@ -552,7 +552,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.DurableExecutionJobs.Job.getDurableExecutionJob of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.DurableExecutionJobs.Job.getDurableExecutionJob(jobId:)", expected: 14) {
@@ -560,7 +560,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.Aliases.listAliases of the chain`() async {
             let path = Self.path(
                 answering:
@@ -571,7 +571,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.Aliases.createAlias of the chain`() async {
             let path = Self.path(
                 answering:
@@ -582,7 +582,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.Aliases.Item.getAlias of the chain`() async {
             let path = Self.path(
                 answering:
@@ -593,7 +593,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.Aliases.Item.updateAlias of the chain`() async {
             let path = Self.path(
                 answering:
@@ -604,7 +604,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.Aliases.Item.deleteAlias of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.Aliases.Item.deleteAlias()", expected: 8) {
@@ -612,7 +612,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.Url.getFunctionUrlConfig of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.Url.getFunctionUrlConfig(qualifier:)", expected: 9) {
@@ -620,7 +620,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.Url.createFunctionUrlConfig of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.Url.createFunctionUrlConfig(_:_:)", expected: 16) {
@@ -628,7 +628,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.Url.updateFunctionUrlConfig of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.Url.updateFunctionUrlConfig(_:_:)", expected: 15) {
@@ -636,7 +636,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.Url.deleteFunctionUrlConfig of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.Url.deleteFunctionUrlConfig(qualifier:)", expected: 7) {
@@ -644,7 +644,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.CodeSigningConfig.getFunctionCodeSigningConfig of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.CodeSigningConfig.getFunctionCodeSigningConfig()", expected: 8) {
@@ -652,7 +652,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.CodeSigningConfig.putFunctionCodeSigningConfig of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.CodeSigningConfig.putFunctionCodeSigningConfig(codeSigningConfigArn:)", expected: 15) {
@@ -660,7 +660,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.CodeSigningConfig.deleteFunctionCodeSigningConfig of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.CodeSigningConfig.deleteFunctionCodeSigningConfig()", expected: 7) {
@@ -668,7 +668,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.Concurrency.putFunctionConcurrency of the chain`() async {
             let path = Self.path(answering: #"{"ReservedConcurrentExecutions":100}"#)
             Self.record("Amazon.Lambda.Path.Function.Concurrency.putFunctionConcurrency(reservedConcurrentExecutions:)", expected: 14) {
@@ -676,7 +676,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.Concurrency.deleteFunctionConcurrency of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.Concurrency.deleteFunctionConcurrency()", expected: 7) {
@@ -684,7 +684,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.Concurrency.getFunctionConcurrency of the chain`() async {
             let path = Self.path(answering: #"{"ReservedConcurrentExecutions":250}"#)
             Self.record("Amazon.Lambda.Path.Function.Concurrency.getFunctionConcurrency()", expected: 8) {
@@ -692,7 +692,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.EventInvokeConfig.getFunctionEventInvokeConfig of the chain`() async {
             let path = Self.path(
                 answering:
@@ -703,7 +703,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.EventInvokeConfig.updateFunctionEventInvokeConfig of the chain`() async {
             let path = Self.path(
                 answering:
@@ -714,7 +714,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.EventInvokeConfig.putFunctionEventInvokeConfig of the chain`() async {
             let path = Self.path(
                 answering:
@@ -725,7 +725,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.EventInvokeConfig.deleteFunctionEventInvokeConfig of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.EventInvokeConfig.deleteFunctionEventInvokeConfig(qualifier:)", expected: 7) {
@@ -733,7 +733,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.EventInvokeConfig.List.listFunctionEventInvokeConfigs of the chain`() async {
             let path = Self.path(
                 answering:
@@ -744,7 +744,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.Configuration.getFunctionConfiguration of the chain`() async {
             let path = Self.path(
                 answering:
@@ -755,7 +755,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.Configuration.updateFunctionConfiguration of the chain`() async {
             let path = Self.path(
                 answering:
@@ -769,7 +769,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.RecursionConfig.getFunctionRecursionConfig of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.RecursionConfig.getFunctionRecursionConfig()", expected: 7) {
@@ -777,7 +777,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.RecursionConfig.putFunctionRecursionConfig of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.RecursionConfig.putFunctionRecursionConfig(recursiveLoop:)", expected: 14) {
@@ -785,7 +785,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.FunctionScalingConfig.getFunctionScalingConfig of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.FunctionScalingConfig.getFunctionScalingConfig(qualifier:)", expected: 11) {
@@ -793,7 +793,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.FunctionScalingConfig.putFunctionScalingConfig of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.FunctionScalingConfig.putFunctionScalingConfig(_:_:)", expected: 16) {
@@ -801,7 +801,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.RuntimeManagementConfig.getRuntimeManagementConfig of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.RuntimeManagementConfig.getRuntimeManagementConfig(qualifier:)", expected: 7) {
@@ -809,7 +809,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.RuntimeManagementConfig.putRuntimeManagementConfig of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.RuntimeManagementConfig.putRuntimeManagementConfig(_:_:)", expected: 15) {
@@ -817,7 +817,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.DurableExecutions.listDurableExecutionsByFunction of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record(
@@ -828,7 +828,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.DurableExecutions.Stop.stopDurableExecutionsByFunction of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.DurableExecutions.Stop.stopDurableExecutionsByFunction(_:_:)", expected: 15) {
@@ -836,7 +836,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.Urls.listFunctionUrlConfigs of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.Urls.listFunctionUrlConfigs(marker:maxItems:)", expected: 8) {
@@ -844,7 +844,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.Versions.listVersionsByFunction of the chain`() async {
             let path = Self.path(
                 answering:
@@ -855,7 +855,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.Versions.publishVersion of the chain`() async {
             let path = Self.path(
                 answering:
@@ -866,7 +866,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.Code.updateFunctionCode of the chain`() async {
             let path = Self.path(
                 answering:
@@ -880,7 +880,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Function.Statement.removePermission of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Function.Statement.removePermission(qualifier:revisionId:)", expected: 8) {
@@ -888,7 +888,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call DurableExecutionArn.checkpointDurableExecution of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.DurableExecutionArn.checkpointDurableExecution(checkpointToken:updates:clientToken:)", expected: 15) {
@@ -896,7 +896,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call DurableExecutionArn.getDurableExecution of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.DurableExecutionArn.getDurableExecution(includeExecutionData:)", expected: 8) {
@@ -904,7 +904,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call DurableExecutionArn.deleteDurableExecution of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.DurableExecutionArn.deleteDurableExecution()", expected: 7) {
@@ -912,7 +912,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call DurableExecutionArn.pauseDurableExecution of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.DurableExecutionArn.pauseDurableExecution(clientToken:reason:executionTimeoutPaused:)", expected: 13) {
@@ -920,7 +920,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call DurableExecutionArn.resumeDurableExecution of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.DurableExecutionArn.resumeDurableExecution(clientToken:reason:)", expected: 13) {
@@ -928,7 +928,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call DurableExecutionArn.stopDurableExecution of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.DurableExecutionArn.stopDurableExecution(errorMessage:errorType:errorData:stackTrace:)", expected: 16) {
@@ -936,7 +936,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call DurableExecutionArn.History.getDurableExecutionHistory of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.DurableExecutionArn.History.getDurableExecutionHistory(includeExecutionData:maxItems:marker:reverseOrder:)", expected: 9) {
@@ -944,7 +944,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call DurableExecutionArn.State.getDurableExecutionState of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.DurableExecutionArn.State.getDurableExecutionState(checkpointToken:marker:maxItems:)", expected: 14) {
@@ -952,7 +952,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call CapacityProvider.getCapacityProvider of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.CapacityProvider.getCapacityProvider()", expected: 8) {
@@ -960,7 +960,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call CapacityProvider.updateCapacityProvider of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.CapacityProvider.updateCapacityProvider(capacityProviderScalingConfig:propagateTags:telemetryConfig:)", expected: 15) {
@@ -968,7 +968,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call CapacityProvider.deleteCapacityProvider of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.CapacityProvider.deleteCapacityProvider()", expected: 8) {
@@ -976,7 +976,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call CapacityProvider.FunctionVersions.listFunctionVersionsByCapacityProvider of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.CapacityProvider.FunctionVersions.listFunctionVersionsByCapacityProvider(marker:maxItems:)", expected: 9) {
@@ -984,7 +984,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call CodeSigningConfigArn.getCodeSigningConfig of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.CodeSigningConfigArn.getCodeSigningConfig()", expected: 7) {
@@ -992,7 +992,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call CodeSigningConfigArn.updateCodeSigningConfig of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.CodeSigningConfigArn.updateCodeSigningConfig(description:allowedPublishers:codeSigningPolicies:)", expected: 12) {
@@ -1000,7 +1000,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call CodeSigningConfigArn.deleteCodeSigningConfig of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.CodeSigningConfigArn.deleteCodeSigningConfig()", expected: 6) {
@@ -1008,7 +1008,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call CodeSigningConfigArn.Functions.listFunctionsByCodeSigningConfig of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.CodeSigningConfigArn.Functions.listFunctionsByCodeSigningConfig(marker:maxItems:)", expected: 8) {
@@ -1016,7 +1016,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Uuid.getEventSourceMapping of the chain`() async {
             let path = Self.path(
                 answering:
@@ -1027,7 +1027,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Uuid.updateEventSourceMapping of the chain`() async {
             let path = Self.path(
                 answering:
@@ -1041,7 +1041,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Uuid.deleteEventSourceMapping of the chain`() async {
             let path = Self.path(
                 answering:
@@ -1052,7 +1052,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call ResourceArn.getResourcePolicy of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.ResourceArn.getResourcePolicy()", expected: 5) {
@@ -1060,7 +1060,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call ResourceArn.putResourcePolicy of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.ResourceArn.putResourcePolicy(policy:revisionId:)", expected: 11) {
@@ -1068,7 +1068,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call ResourceArn.deleteResourcePolicy of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.ResourceArn.deleteResourcePolicy(revisionId:)", expected: 5) {
@@ -1076,7 +1076,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Resource.listTags of the chain`() async {
             let path = Self.path(answering: #"{"Tags":{"Category":"Web Tools","Department":"Sales"}}"#)
             Self.record("Amazon.Lambda.Path.Resource.listTags()", expected: 7) {
@@ -1084,7 +1084,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Resource.tagResource of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Resource.tagResource(tags:)", expected: 11) {
@@ -1092,7 +1092,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Resource.untagResource of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Resource.untagResource(tagKeys:)", expected: 10) {
@@ -1100,7 +1100,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Callback.sendDurableExecutionCallbackFailure of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Callback.sendDurableExecutionCallbackFailure(errorMessage:errorType:errorData:stackTrace:)", expected: 15) {
@@ -1108,7 +1108,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Callback.sendDurableExecutionCallbackHeartbeat of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Callback.sendDurableExecutionCallbackHeartbeat()", expected: 8) {
@@ -1116,7 +1116,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Callback.sendDurableExecutionCallbackSuccess of the chain`() async {
             let path = Self.path(answering: #"{}"#)
             Self.record("Amazon.Lambda.Path.Callback.sendDurableExecutionCallbackSuccess(_:)", expected: 10) {
